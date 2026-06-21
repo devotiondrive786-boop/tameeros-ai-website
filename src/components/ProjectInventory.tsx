@@ -272,6 +272,7 @@ export default function ProjectInventory({
                     <option value="Islamabad">Islamabad</option>
                     <option value="Karachi">Karachi</option>
                     <option value="Rawalpindi">Rawalpindi</option>
+                    <option value="Faisalabad">Faisalabad</option>
                   </select>
                 </div>
               </div>

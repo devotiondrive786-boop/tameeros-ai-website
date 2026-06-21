@@ -370,15 +370,15 @@ export default function Dashboard({
           <div className="space-y-3 max-h-[290px] overflow-y-auto pr-1">
             {leads.map(lead => (
               <div key={lead.id} className="bg-slate-900/50 p-3 rounded-xl border border-slate-850 flex justify-between items-start gap-2">
-                <div className="space-y-1">
+                <div className="space-y-1 flex-1 min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <h5 className="text-xs font-bold text-white">{lead.fullName}</h5>
-                    <span className="text-[8px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-1 rounded uppercase font-mono font-bold">
+                    <h5 className="text-xs font-bold text-white truncate">{lead.fullName}</h5>
+                    <span className="text-[8px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-1 rounded uppercase font-mono font-bold shrink-0">
                       {lead.leadSource}
                     </span>
                   </div>
                   <p className="text-[10px] text-slate-400">Mobile: <strong className="font-mono text-slate-300">{lead.mobileNumber}</strong></p>
-                  <p className="text-[10px] text-slate-500 italic max-w-xs truncate mt-0.5">&quot;{lead.notes}&quot;</p>
+                  <p className="text-[10px] text-slate-500 italic truncate mt-0.5">&quot;{lead.notes}&quot;</p>
                 </div>
                 <span className="shrink-0 text-[9px] bg-slate-950 border border-slate-850 text-slate-300 px-2 py-0.5 rounded-full font-bold">
                   {lead.status}

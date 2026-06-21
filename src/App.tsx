@@ -77,6 +77,7 @@ import {
   Search,
   Filter,
   Sliders,
+  Cpu,
   Bell
 } from "lucide-react";
 
@@ -95,6 +96,7 @@ import AdminPanel from "./components/AdminPanel";
 import AuthSystem from "./components/AuthSystem";
 import Logo from "./components/Logo";
 import TaxCenter from "./components/TaxCenter";
+import AIWorkforce from "./components/AIWorkforce";
 
 export default function App() {
   // Configurable payment credentials from VITE_ environment variables (with fallback values)
@@ -261,7 +263,7 @@ export default function App() {
 
   // Active view routers
   const [activeTab, setActiveTab] = useState<
-    "dashboard" | "projects" | "sales" | "units" | "profit" | "reports" | "marketing" | "aicfo" | "crm" | "investors" | "admin" | "tax"
+    "dashboard" | "projects" | "sales" | "units" | "profit" | "reports" | "marketing" | "aicfo" | "crm" | "investors" | "admin" | "tax" | "workforce"
   >("dashboard");
 
   // Payments workflow temporary states
@@ -1107,6 +1109,15 @@ export default function App() {
                     </button>
 
                     <button
+                      onClick={() => setActiveTab("workforce")}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
+                        activeTab === "workforce" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                      }`}
+                    >
+                      <Cpu className="w-4 h-4 text-emerald-400" /> 🤖 AI Agent Workforce
+                    </button>
+
+                    <button
                       onClick={() => setActiveTab("investors")}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
                         activeTab === "investors" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
@@ -1336,6 +1347,11 @@ export default function App() {
                         onAddLead={handleAddLead}
                         onUpdateLeadStatus={handleUpdateLeadStatus}
                       />
+                    )}
+
+                    {/* TAB SECTION 12: AI AGENT WORKFORCE PLATFORM */}
+                    {activeTab === "workforce" && (
+                      <AIWorkforce />
                     )}
  
                     {/* TAB SECTION 10: PORTFOLIO INVESTOR MANAGEMENT */}

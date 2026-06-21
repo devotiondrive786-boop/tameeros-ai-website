@@ -57,6 +57,22 @@ export const initialProjects: RealEstateProject[] = [
     totalShops: 12,
     totalOffices: 80,
     totalApartments: 50
+  },
+  {
+    id: "proj_4",
+    name: "Chenab Clocktower Landmark Valley",
+    developerName: "Chenab Builders & Holdings",
+    location: "Sargodha Road Interchange",
+    city: "Faisalabad",
+    status: "Launched",
+    totalArea: "24 Kanal",
+    launchDate: "2026-05-10",
+    projectType: "Commercial",
+    buildingName: "Chenab Executive Arcade",
+    totalFloors: 8,
+    totalShops: 60,
+    totalOffices: 30,
+    totalApartments: 20
   }
 ];
 
@@ -198,6 +214,29 @@ export const initialUnits: ProjectUnit[] = [
     sellingPrice: 7500000,
     bookingAmount: 750000,
     monthlyInstallment: 75000,
+    status: "Available"
+  },
+  {
+    id: "unit_4_1",
+    projectId: "proj_4",
+    projectName: "Chenab Clocktower Landmark Valley",
+    unitType: "Shop",
+    unitNumber: "Shop LG-04",
+    floorNumber: "Lower Ground",
+    block: "Block A",
+    facing: "Sargodha Road Interchange main view",
+    corner: true,
+    doubleRoad: true,
+    parkFacing: false,
+    mainBoulevard: true,
+    commercialFacing: true,
+    possessionReady: false,
+    size: "450 Sq.Ft",
+    sellingRate: 50000,
+    costPrice: 12000000,
+    sellingPrice: 22500000,
+    bookingAmount: 2250000,
+    monthlyInstallment: 225000,
     status: "Available"
   }
 ];

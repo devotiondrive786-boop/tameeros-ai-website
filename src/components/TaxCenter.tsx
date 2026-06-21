@@ -49,6 +49,8 @@ export default function TaxCenter({
   const [taxYear, setTaxYear] = useState("2026-2027");
   const [lastSyncDate, setLastSyncDate] = useState("2026-06-21 12:00 PKT");
   const [isSyncing, setIsSyncing] = useState(false);
+  const [syncStage, setSyncStage] = useState<"idle" | "connecting" | "fetching_fbr" | "fetching_pra" | "crunching" | "done">("idle");
+  const [syncProgress, setSyncProgress] = useState(0);
 
   // Success alert states
   const [alertMessage, setAlertMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -383,8 +385,33 @@ export default function TaxCenter({
   // Trigger manual sync
   const handleTaxSync = () => {
     setIsSyncing(true);
+    setSyncStage("connecting");
+    setSyncProgress(15);
+
+    // Step 2: Fetching Federal Board of Revenue data
+    setTimeout(() => {
+      setSyncStage("fetching_fbr");
+      setSyncProgress(45);
+    }, 600);
+
+    // Step 3: Fetching Provincial Revenue Authorities data
+    setTimeout(() => {
+      setSyncStage("fetching_pra");
+      setSyncProgress(75);
+    }, 1200);
+
+    // Step 4: Final calculation and schema matching
+    setTimeout(() => {
+      setSyncStage("crunching");
+      setSyncProgress(92);
+    }, 1800);
+
+    // Step 5: Completion
     setTimeout(() => {
       setIsSyncing(false);
+      setSyncStage("done");
+      setSyncProgress(100);
+      
       const currentTime = new Date().toLocaleString("en-US");
       setLastSyncDate(`${currentTime} PKT`);
       
@@ -410,7 +437,13 @@ export default function TaxCenter({
 
       showSuccess("Tax rules updated successfully from official FBR and Provincial Revenue portals.");
       onAddActivityLog("Refreshed live rates and synced FBR & PRA real estate tax tables.");
-    }, 1500);
+
+      // Reset sync indicators after a brief delay
+      setTimeout(() => {
+        setSyncStage("idle");
+        setSyncProgress(0);
+      }, 1200);
+    }, 2400);
   };
 
   const showSuccess = (text: string) => {
@@ -996,27 +1029,131 @@ export default function TaxCenter({
           {/* RIGHT SIDEBAR: ALERTS & SOURCE INFO */}
           <div className="space-y-6">
             
-            {/* COMPLIANCE SCORE BENCHMARK */}
-            <div className="bg-slate-950 p-6 rounded-2xl border border-slate-850 space-y-4">
-              <h3 className="text-xs font-black text-white uppercase tracking-wider">Tax Compliancy Audit</h3>
+            {/* COMPLIANCE SCORE BENCHMARK WITH CIRCULAR GAUGE & LIVE SYNC */}
+            <div className="bg-slate-950 p-6 rounded-2xl border border-slate-850 space-y-5">
+              <div className="flex justify-between items-center">
+                <h3 className="text-xs font-black text-white uppercase tracking-wider">Tax Compliancy Audit</h3>
+                <span className="text-[9px] bg-emerald-500/15 text-emerald-400 border border-emerald-900/60 px-2 py-0.5 rounded-full font-bold">
+                  ACTIVE RATIO
+                </span>
+              </div>
               
-              <div className="space-y-3">
-                <div className="flex justify-between items-center text-xs">
-                  <span>Audit Rating Score</span>
-                  <strong className={complianceScore >= 95 ? "text-emerald-400" : "text-amber-400"}>{complianceScore}%</strong>
-                </div>
-                
-                {/* Visual meter bar */}
-                <div className="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-                  <div 
-                    className="h-full bg-emerald-500 rounded-full transition-all duration-1000"
-                    style={{ width: `${complianceScore}%` }}
-                  ></div>
+              {/* Circular progress gauge */}
+              <div className="flex flex-col items-center justify-center py-4 bg-slate-900/40 rounded-2xl border border-slate-800/80 relative overflow-hidden">
+                <div className="relative w-32 h-32 flex items-center justify-center">
+                  <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                    <defs>
+                      <filter id="complianceGlow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="2.5" result="blur" />
+                        <feMerge>
+                          <feMergeNode in="blur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                      <linearGradient id="complianceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#39ff8a" />
+                        <stop offset="100%" stopColor="#10b981" />
+                      </linearGradient>
+                    </defs>
+
+                    {/* Outer ambient subtle ring */}
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="48"
+                      fill="transparent"
+                      stroke="#064e3b"
+                      strokeWidth="1"
+                      strokeOpacity="0.2"
+                    />
+
+                    {/* Background Track of Circular Progress */}
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="42"
+                      fill="transparent"
+                      stroke="#1e293b"
+                      strokeWidth="6"
+                      strokeOpacity="0.5"
+                    />
+
+                    {/* Glowing active progress line */}
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="42"
+                      fill="transparent"
+                      stroke="url(#complianceGrad)"
+                      strokeWidth="6"
+                      strokeDasharray={263.89}
+                      strokeDashoffset={263.89 * (1 - complianceScore / 100)}
+                      strokeLinecap="round"
+                      filter={complianceScore >= 90 ? "url(#complianceGlow)" : undefined}
+                      className="transition-all duration-1000 ease-out"
+                    />
+                  </svg>
+
+                  {/* Centered text display inside gauge */}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <span className="text-3xl font-black text-white tracking-tighter flex items-baseline">
+                      {complianceScore}<span className="text-xs text-[#39ff8a] font-bold">%</span>
+                    </span>
+                    <span className="text-[8px] text-[#39ff8a] font-mono tracking-wider font-extrabold uppercase bg-emerald-950/80 border border-emerald-900/60 px-2 py-0.5 rounded-full mt-1 animate-pulse">
+                      {complianceScore >= 95 ? "EXCELLENT" : "GOOD"}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="bg-slate-900 p-3 rounded-xl text-[10px] text-slate-400 leading-relaxed border border-slate-800">
+                <div className="text-center mt-3 text-slate-400">
+                  <p className="text-[10px] uppercase font-bold tracking-widest">TameerOS Audit Rating</p>
+                  <p className="text-[9px] text-[#7d9a89] mt-0.5">Compliant With Provincial Regulations</p>
+                </div>
+              </div>
+
+              {/* Dynamic Information Display */}
+              <div className="space-y-3">
+                <div className="bg-slate-900 p-3 rounded-xl text-[10px] text-slate-400 leading-normal border border-slate-800">
                   ℹ️ <strong>System Statement:</strong> Group compliance rating is calculated as paid taxes divided by accrued transactional liabilities. Active margin is <strong>EXCELLENT</strong>. Zero late penalties detected.
                 </div>
+
+                {/* Simulated live synchronized status card */}
+                {syncStage !== "idle" ? (
+                  <div className="bg-slate-900 border border-emerald-500/20 p-3.5 rounded-xl animate-fade-in space-y-2">
+                    <div className="flex justify-between items-center text-[10px] font-mono">
+                      <span className="text-[#39ff8a] flex items-center gap-1.5 font-bold">
+                        <RefreshCw className="w-3 h-3 animate-spin text-[#39ff8a]" />
+                        {syncStage === "connecting" && "FBR Connecting..."}
+                        {syncStage === "fetching_fbr" && "Downloading schedules..."}
+                        {syncStage === "fetching_pra" && "PRA handshake..."}
+                        {syncStage === "crunching" && "Aligning balance sheets..."}
+                        {syncStage === "done" && "Complete!"}
+                      </span>
+                      <span className="font-mono text-[#39ff8a] font-black">{syncProgress}%</span>
+                    </div>
+                    <div className="w-full h-1 bg-slate-950 rounded-full overflow-hidden">
+                      <div 
+                        className="h-full bg-[#39ff8a] transition-all duration-300"
+                        style={{ width: `${syncProgress}%` }}
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="bg-[#121b15]/40 border border-[#1c2b21] p-3 rounded-xl flex items-center justify-between text-[10px] font-mono">
+                    <span className="text-slate-500">LAST DATA SYNC:</span>
+                    <span className="text-[#39ff8a] font-bold">{lastSyncDate.includes("PKT") ? lastSyncDate.split(" ")[1] + " " + lastSyncDate.split(" ")[2] : "Just now"}</span>
+                  </div>
+                )}
+
+                {/* Simulated Sync Active trigger button inside dashboard card */}
+                <button
+                  disabled={isSyncing}
+                  onClick={handleTaxSync}
+                  className="w-full bg-[#121b15] hover:bg-[#18251e] text-[#39ff8a] font-bold text-[10px] py-2.5 px-4 rounded-xl border border-[#1c2b21] hover:border-[#2fd672]/30 transition-all flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider font-mono shadow-sm"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 text-[#39ff8a] ${isSyncing ? "animate-spin" : ""}`} />
+                  {isSyncing ? "Synchronizing Rates..." : "Trigger FBR/PRA Rates Sync"}
+                </button>
               </div>
             </div>
 
