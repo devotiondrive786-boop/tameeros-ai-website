@@ -1,39 +1,36 @@
 import React, { useState } from "react";
 import {
-  initialFinancials,
-  initialAllocations,
-  initialExpenses,
-  initialEmployees,
-  initialCampaigns,
-  initialReminders,
-  initialGoals,
-  initialProperties,
   initialProjects,
-  initialMaterialRates,
-  initialLaborRates,
+  initialUnits,
+  initialSales,
+  initialRevenueHeads,
+  initialLeads,
+  initialInvestors,
+  initialCampaigns,
   initialUsers,
   initialActivityLogs,
   initialBlogPosts,
-  initialFAQs
+  initialFAQs,
+  initialMaterialRates,
+  initialLaborRates
 } from "./initialData";
 import { 
-  Financials, 
-  AccountAllocation, 
-  Expense, 
-  Employee, 
+  RealEstateProject, 
+  ProjectUnit, 
+  PropertySale, 
+  RevenueHead, 
+  Lead, 
+  Investor, 
   Campaign, 
-  Reminder, 
-  Goal, 
-  Property, 
-  Project,
-  MaterialRate,
-  LaborRate,
-  UserProfile,
-  ActivityLog,
-  BlogPost,
+  UserProfile, 
+  ActivityLog, 
+  BlogPost, 
   FAQItem,
-  RevenueHead,
-  BrandingConfig
+  BrandingConfig,
+  AdminUser,
+  Financials,
+  MaterialRate,
+  LaborRate
 } from "./types";
 import {
   LayoutDashboard,
@@ -85,46 +82,49 @@ import {
 
 // Import custom subcomponents
 import Dashboard from "./components/Dashboard";
-import AccountManagement from "./components/AccountManagement";
-import ExpenseApproval from "./components/ExpenseApproval";
-import LeakDetection from "./components/LeakDetection";
-import GoalsTargets from "./components/GoalsTargets";
-import AICFOAssistant from "./components/AICFOAssistant";
-import ConstructionCostIntelligence from "./components/ConstructionCostIntelligence";
+import ProjectInventory from "./components/ProjectInventory";
+import PropertySales from "./components/PropertySales";
+import UnitManagement from "./components/UnitManagement";
+import ProfitAllocator from "./components/ProfitAllocator";
+import BusinessReports from "./components/BusinessReports";
+import MarketingGrowth from "./components/MarketingGrowth";
+import AICFOAdvisor from "./components/AICFOAdvisor";
+import CRMLeads from "./components/CRMLeads";
+import InvestorManagement from "./components/InvestorManagement";
 import AdminPanel from "./components/AdminPanel";
 import AuthSystem from "./components/AuthSystem";
-import ReportsModule from "./components/ReportsModule";
 import Logo from "./components/Logo";
-import MarketingFundModule from "./components/MarketingFundModule";
 
 export default function App() {
-  // --- Global States ---
-  const [financials, setFinancials] = useState<Financials>({ ...initialFinancials });
-  const [allocations, setAllocations] = useState<AccountAllocation>({ ...initialAllocations });
-  const [expenses, setExpenses] = useState<Expense[]>([...initialExpenses]);
-  const [employees, setEmployees] = useState<Employee[]>([...initialEmployees]);
+  // --- Real Estate SaaS Global States ---
+  const [financials, setFinancials] = useState<Financials>({
+    revenueToday: 1350000,
+    revenueThisMonth: 27800000,
+    profitThisMonth: 2780000,
+    cashAvailable: 15400000,
+    taxAccount: 4170000,
+    marketingAccount: 2780000,
+    profitAccount: 2780000,
+    payrollAccount: 5560000,
+    operationsAccount: 9730000,
+    disciplineScore: 98
+  });
+  const [projectsList, setProjectsList] = useState<RealEstateProject[]>([...initialProjects]);
+  const [unitsList, setUnitsList] = useState<ProjectUnit[]>([...initialUnits]);
+  const [salesList, setSalesList] = useState<PropertySale[]>([...initialSales]);
   const [campaigns, setCampaigns] = useState<Campaign[]>([...initialCampaigns]);
-  const [reminders, setReminders] = useState<Reminder[]>([...initialReminders]);
-  const [goals, setGoals] = useState<Goal>({ ...initialGoals });
-  const [properties, setProperties] = useState<Property[]>([...initialProperties]);
+  const [leadsList, setLeadsList] = useState<Lead[]>([...initialLeads]);
+  const [investorsList, setInvestorsList] = useState<Investor[]>([...initialInvestors]);
 
   // Dynamic system-wide revenue heads
-  const [revenueHeads, setRevenueHeads] = useState<RevenueHead[]>([
-    { id: "tax", name: "Tax & FBR Levies", percentage: 15, balance: 1500000, enabled: true, order: 1, purpose: "PRA, SRB and withholding levies provision." },
-    { id: "marketing", name: "Marketing & Growth Fund", percentage: 10, balance: 1000000, enabled: true, order: 2, purpose: "Lead generation, digital campaigns, SEO and social growth campaigns." },
-    { id: "agents", name: "Agents & Commissions", percentage: 10, balance: 1000000, enabled: true, order: 3, purpose: "Broker fee rewards, sales team overrides and commission payouts." },
-    { id: "profit", name: "Equity Profit Lock", percentage: 10, balance: 1000000, enabled: true, order: 4, purpose: "Day-one locked investor margins and corporate equity profit reserve." },
-    { id: "labor", name: "Wages & Site Labor", percentage: 20, balance: 2000000, enabled: true, order: 5, purpose: "Site daily labormen rewards, masonry wages and supervisor allowances." },
-    { id: "materials", name: "Materials & Land Recovery", percentage: 35, balance: 3500000, enabled: true, order: 6, purpose: "Bricks, steel load orders, concrete bags and land purchase recovery." }
-  ]);
+  const [revenueHeads, setRevenueHeads] = useState<RevenueHead[]>([...initialRevenueHeads]);
   
-  // Custom Material, Labor, Logging, and User Directory states
-  const [materialRates, setMaterialRates] = useState<MaterialRate[]>([...initialMaterialRates]);
-  const [laborRates, setLaborRates] = useState<LaborRate[]>([...initialLaborRates]);
   const [users, setUsers] = useState<UserProfile[]>([...initialUsers]);
   const [activityLogs, setActivityLogs] = useState<ActivityLog[]>([...initialActivityLogs]);
   const [blogs, setBlogs] = useState<BlogPost[]>([...initialBlogPosts]);
   const [faqs, setFaqs] = useState<FAQItem[]>([...initialFAQs]);
+  const [materialRates, setMaterialRates] = useState<MaterialRate[]>([...initialMaterialRates]);
+  const [laborRates, setLaborRates] = useState<LaborRate[]>([...initialLaborRates]);
 
   // Mobile simulator state declarations
   const [currentScreen, setCurrentScreen] = useState<"welcome" | "signup" | "login" | "subscription" | "payment_method" | "payment_verification" | "logged_in_app">("welcome");
@@ -141,9 +141,8 @@ export default function App() {
   const [subscriptionStatus, setSubscriptionStatus] = useState<"None" | "Pending" | "Approved" | "Rejected">("Approved");
   const [subscriptionExpiryDate, setSubscriptionExpiryDate] = useState<string | null>("2027-06-30");
 
-  // Project Management states
-  const [projectsList, setProjectsList] = useState<Project[]>([...initialProjects]);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(initialProjects[0]);
+  // Real estate project details
+  const [selectedProject, setSelectedProject] = useState<RealEstateProject | null>(projectsList[0]);
   const [projectSearch, setProjectSearch] = useState("");
   const [projectTypeFilter, setProjectTypeFilter] = useState("All");
   const [projectArchiveStatus, setProjectArchiveStatus] = useState<"active" | "archived">("active");
@@ -234,7 +233,7 @@ export default function App() {
   const [projName, setProjName] = useState("");
   const [projClient, setProjClient] = useState("");
   const [projLocation, setProjLocation] = useState("");
-  const [projType, setProjType] = useState<Project["type"]>("Residential");
+  const [projType, setProjType] = useState<"Commercial" | "Residential">("Residential");
   const [projCoveredArea, setProjCoveredArea] = useState<number>(3000);
   const [projFloors, setProjFloors] = useState<number>(2);
   const [projSellingPrice, setProjSellingPrice] = useState("");
@@ -250,9 +249,9 @@ export default function App() {
   const [showNotificationCenter, setShowNotificationCenter] = useState(false);
 
   // Active view routers
-  const [activeTab, setActiveTab] = useState<"dashboard" | "projects" | "cost" | "accounts" | "reports" | "aicfo" | "admin">(
-    "dashboard"
-  );
+  const [activeTab, setActiveTab] = useState<
+    "dashboard" | "projects" | "sales" | "units" | "profit" | "reports" | "marketing" | "aicfo" | "crm" | "investors" | "admin"
+  >("dashboard");
 
   // Payments workflow temporary states
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<"JazzCash" | "BankTransfer">("JazzCash");
@@ -353,20 +352,151 @@ export default function App() {
     ]);
   };
 
-  const handleUpdateAllocations = (allocationsData: AccountAllocation) => {
-    setAllocations(allocationsData);
-    handleAddNewActivityLog("Updated Profit First accounts allocation percentages.");
+  const handleTriggerQuickSale = (unitId: string, buyerName: string, salePrice: number) => {
+    const targetUnit = unitsList.find(u => u.id === unitId);
+    if (!targetUnit) return;
+    
+    const newSale: PropertySale = {
+      id: `sale_${Date.now()}`,
+      buyerName,
+      cnic: "37405-" + Math.floor(1000000 + Math.random() * 9000000) + "-5",
+      mobileNumber: "+92 321 " + Math.floor(1000000 + Math.random() * 9000000),
+      projectId: targetUnit.projectId,
+      projectName: targetUnit.projectName,
+      unitId: targetUnit.id,
+      unitNumber: targetUnit.unitNumber,
+      unitType: targetUnit.unitType,
+      saleDate: new Date().toISOString().split('T')[0],
+      salePrice: salePrice,
+      paymentPlan: "Direct Dashboard Quick Booking"
+    };
+    
+    setSalesList(prev => [newSale, ...prev]);
+    setUnitsList(prev => prev.map(u => u.id === unitId ? { ...u, status: "Sold" } : u));
+    
+    handleTriggerPropertySale(salePrice, `${targetUnit.projectName} - ${targetUnit.unitNumber}`);
   };
 
-  const handleOptimizeEmployee = (empId: string) => {
-    setEmployees(prev => prev.map(e => e.id === empId ? { ...e, isOptimized: true, salary: Math.round(e.salary * 0.85) } : e));
-    handleAddNewActivityLog(`Optimized salary and roles for structural team supervisor with ID: ${empId}`);
+  const handleCreateProject = (projectData: Omit<RealEstateProject, "id">) => {
+    const newProject: RealEstateProject = {
+      ...projectData,
+      id: `proj_${Date.now()}`
+    };
+    setProjectsList(prev => [newProject, ...prev]);
+    handleAddNewActivityLog(`Created project "${newProject.name}" in Pakistan registry.`);
   };
 
-  const handleToggleReminder = (remId: string) => {
-    setReminders(prev => prev.map(r => r.id === remId ? { ...r, completed: !r.completed } : r));
-    handleAddNewActivityLog(`Completed compliance checklist task: ${remId}`);
+  const handleAddNewSale = (saleData: {
+    buyerName: string;
+    cnic: string;
+    mobileNumber: string;
+    projectId: string;
+    unitId: string;
+    saleDate: string;
+    salePrice: number;
+    paymentPlan: string;
+  }) => {
+    const targetUnit = unitsList.find(u => u.id === saleData.unitId);
+    const targetProject = projectsList.find(p => p.id === saleData.projectId);
+    if (!targetUnit) return;
+
+    const newSale: PropertySale = {
+      id: `sale_${Date.now()}`,
+      buyerName: saleData.buyerName,
+      cnic: saleData.cnic,
+      mobileNumber: saleData.mobileNumber,
+      projectId: saleData.projectId,
+      projectName: targetProject?.name || "Unknown Project",
+      unitId: saleData.unitId,
+      unitNumber: targetUnit.unitNumber,
+      unitType: targetUnit.unitType,
+      saleDate: saleData.saleDate,
+      salePrice: saleData.salePrice,
+      paymentPlan: saleData.paymentPlan
+    };
+
+    setSalesList(prev => [newSale, ...prev]);
+    setUnitsList(prev => prev.map(u => u.id === saleData.unitId ? { ...u, status: "Sold" } : u));
+    
+    handleTriggerPropertySale(saleData.salePrice, `${targetProject?.name || "Project"} - ${targetUnit.unitNumber}`);
   };
+
+  const handleAddUnit = (unitData: Omit<ProjectUnit, "id" | "projectName">) => {
+    const parentProject = projectsList.find(p => p.id === unitData.projectId);
+    const newUnit: ProjectUnit = {
+      ...unitData,
+      id: `unit_${Date.now()}`,
+      projectName: parentProject?.name || "Unknown Project"
+    };
+    setUnitsList(prev => [newUnit, ...prev]);
+    handleAddNewActivityLog(`Added unit ${unitData.unitNumber} to project "${newUnit.projectName}".`);
+  };
+
+  const handleUpdateUnitStatus = (unitId: string, newStatus: ProjectUnit["status"]) => {
+    setUnitsList(prev => prev.map(u => u.id === unitId ? { ...u, status: newStatus } : u));
+    handleAddNewActivityLog(`Updated unit ID ${unitId} status to ${newStatus}.`);
+  };
+
+  const handleAddCampaign = (campaignData: Omit<Campaign, "id">) => {
+    const newCampaign: Campaign = {
+      ...campaignData,
+      id: `camp_${Date.now()}`
+    };
+    setCampaigns(prev => [newCampaign, ...prev]);
+    handleAddNewActivityLog(`Created marketing campaign: ${campaignData.name}`);
+  };
+
+  const handleAddLead = (leadData: Omit<Lead, "id" | "createdAt">) => {
+    const newLead: Lead = {
+      ...leadData,
+      id: `lead_${Date.now()}`,
+      createdAt: new Date().toISOString()
+    };
+    setLeadsList(prev => [newLead, ...prev]);
+    handleAddNewActivityLog(`Captured new lead: ${leadData.fullName}`);
+  };
+
+  const handleUpdateLeadStatus = (leadId: string, newStatus: Lead["status"]) => {
+    setLeadsList(prev => prev.map(l => l.id === leadId ? { ...l, status: newStatus } : l));
+    handleAddNewActivityLog(`Updated lead ID ${leadId} status to ${newStatus}`);
+  };
+
+  const handleAddInvestor = (investorData: Omit<Investor, "id" | "payoutHistory">) => {
+    const newInvestor: Investor = {
+      ...investorData,
+      id: `inv_${Date.now()}`,
+      payoutHistory: []
+    };
+    setInvestorsList(prev => [newInvestor, ...prev]);
+    handleAddNewActivityLog(`Enrolled new investor: ${investorData.name}`);
+  };
+
+  const handleAddPayout = (investorId: string, payoutData: { date: string; amount: number; description: string }) => {
+    setInvestorsList(prev => prev.map(inv => {
+      if (inv.id === investorId) {
+        return {
+          ...inv,
+          payoutHistory: [
+            ...inv.payoutHistory,
+            {
+              id: `payout_${Date.now()}`,
+              ...payoutData
+            }
+          ]
+        };
+      }
+      return inv;
+    }));
+    handleAddNewActivityLog(`Disbursed profit payout Rs. ${payoutData.amount.toLocaleString()} to investor ID: ${investorId}`);
+    
+    setFinancials(prev => ({
+      ...prev,
+      cashAvailable: Math.max(0, prev.cashAvailable - payoutData.amount),
+      profitAccount: Math.max(0, prev.profitAccount - payoutData.amount)
+    }));
+  };
+
+
 
   // Onboarding / Simulator reset
   const handleBypassOnboarding = () => {
@@ -382,113 +512,6 @@ export default function App() {
     setCurrentUser(null);
     setSubscriptionStatus("None");
     handleAddNewActivityLog("Logged out from the workspace session.");
-  };
-
-  // Project managers actions
-  const handleSaveProject = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!projName || !projClient || !projSellingPrice || !projEstimatedCost) {
-      alert("All fields are required to submit.");
-      return;
-    }
-
-    const price = parseFloat(projSellingPrice) || 0;
-    const estCost = parseFloat(projEstimatedCost) || 0;
-    const margin = parseFloat(((price - estCost) / price * 100).toFixed(1)) || 0;
-
-    const projectData: Project = {
-      id: editingProjectId || `proj_${Date.now()}`,
-      name: projName,
-      clientName: projClient,
-      location: projLocation || "Lahore, Pakistan",
-      type: projType,
-      sellingPrice: price,
-      estimatedCost: estCost,
-      profitMargin: margin,
-      startDate: projStartDate,
-      completionDate: projCompletionDate,
-      status: "Active",
-      currentExpenses: 0,
-      actualProfit: 0,
-      cashFlow: price
-    };
-
-    if (editingProjectId) {
-      setProjectsList(prev => prev.map(p => p.id === editingProjectId ? { ...p, ...projectData } : p));
-      setSelectedProject(projectData);
-      setEditingProjectId(null);
-      handleAddNewActivityLog(`Modified project details for: ${projName}`);
-    } else {
-      setProjectsList(prev => [projectData, ...prev]);
-      setSelectedProject(projectData);
-      handleAddNewActivityLog(`Created project: ${projName} with ${projCoveredArea} sqft covered area.`);
-      
-      // Send notification
-      const newNotif = {
-        id: `not_${Date.now()}`,
-        title: "Project Registered",
-        desc: `"${projName}" registered in Pakistan structural registry.`,
-        time: "Just now",
-        active: true
-      };
-      setNotifications(prev => [newNotif, ...prev]);
-    }
-
-    // Reset
-    setProjName("");
-    setProjClient("");
-    setProjLocation("");
-    setProjType("Residential");
-    setProjCoveredArea(3000);
-    setProjFloors(2);
-    setProjSellingPrice("");
-    setProjEstimatedCost("");
-    setIsCreatingProject(false);
-  };
-
-  const handleEditProjectClick = (p: Project) => {
-    setEditingProjectId(p.id);
-    setProjName(p.name);
-    setProjClient(p.clientName);
-    setProjLocation(p.location);
-    setProjType(p.type);
-    setProjSellingPrice(p.sellingPrice.toString());
-    setProjEstimatedCost(p.estimatedCost.toString());
-    setProjStartDate(p.startDate);
-    setProjCompletionDate(p.completionDate);
-    setIsCreatingProject(true);
-  };
-
-  const handleDeleteProject = (id: string, name: string) => {
-    if (confirm(`Are you sure you want to delete "${name}"?`)) {
-      setProjectsList(prev => prev.filter(p => p.id !== id));
-      if (selectedProject?.id === id) {
-        setSelectedProject(null);
-      }
-      handleAddNewActivityLog(`Deleted project ledger file: ${name}`);
-    }
-  };
-
-  const handleDuplicateProject = (p: Project) => {
-    const duplicated: Project = {
-      ...p,
-      id: `proj_${Date.now()}`,
-      name: `${p.name} (Copy)`,
-      startDate: new Date().toISOString().split('T')[0]
-    };
-    setProjectsList(prev => [duplicated, ...prev]);
-    handleAddNewActivityLog(`Duplicated Project structure: ${p.name}`);
-  };
-
-  const handleArchiveProject = (id: string, name: string) => {
-    setProjectsList(prev => prev.map(p => {
-      if (p.id === id) {
-        const nextStatus = p.status === "On Hold" ? "Active" : "On Hold";
-        handleAddNewActivityLog(`Toggled archive state on: ${name}`);
-        return { ...p, status: nextStatus };
-      }
-      return p;
-    }));
   };
 
   // Billing uploads simulation
@@ -516,40 +539,6 @@ export default function App() {
     setUploadedScreenshot("screenshot_payload_proof.png");
     setVerificationNotes("Instant online receipt confirmation.");
   };
-
-  // Helper to add mock expense from calculation page
-  const handleAddProjectCostExpense = (amount: number, desc: string) => {
-    const newExp: Expense = {
-      id: `exp_${Date.now()}`,
-      title: desc,
-      amount: amount,
-      category: "Essential",
-      account: "Operations Account",
-      date: new Date().toISOString().split('T')[0],
-      status: "Approved",
-      vendor: "Estimated Construction Budget Allocation"
-    };
-    setExpenses(prev => [newExp, ...prev]);
-
-    // Debit cashAvailable slightly to show transaction flow
-    setFinancials(prev => ({
-      ...prev,
-      cashAvailable: Math.max(0, prev.cashAvailable - amount)
-    }));
-
-    handleAddNewActivityLog(`Linked construction calculator estimate (Rs. ${amount.toLocaleString()}) to active ledger.`);
-  };
-
-  // Filters projects
-  const filteredProjects = projectsList.filter(p => {
-    const matchesSearch = p.name.toLowerCase().includes(projectSearch.toLowerCase()) || 
-                          p.clientName.toLowerCase().includes(projectSearch.toLowerCase()) ||
-                          p.location.toLowerCase().includes(projectSearch.toLowerCase());
-    const matchesFilter = projectTypeFilter === "All" || p.type === projectTypeFilter;
-    const matchesArchivedState = projectArchiveStatus === "active" ? p.status !== "On Hold" : p.status === "On Hold";
-
-    return matchesSearch && matchesFilter && matchesArchivedState;
-  });
 
   // Calculate active statistics
   const currentDaysLeft = currentUser ? currentUser.remainingDays : 0;
@@ -976,7 +965,7 @@ export default function App() {
                         activeTab === "dashboard" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
                       }`}
                     >
-                      <LayoutDashboard className="w-4 h-4" /> Multi-Unit Portfolio
+                      <LayoutDashboard className="w-4 h-4" /> Dashboard
                     </button>
 
                     <button
@@ -985,25 +974,34 @@ export default function App() {
                         activeTab === "projects" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
                       }`}
                     >
-                      <Briefcase className="w-4 h-4" /> Real-time Projects
+                      <Briefcase className="w-4 h-4" /> Project Inventory
                     </button>
 
                     <button
-                      onClick={() => setActiveTab("cost")}
+                      onClick={() => setActiveTab("sales")}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
-                        activeTab === "cost" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                        activeTab === "sales" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
                       }`}
                     >
-                      <Layers className="w-4 h-4" /> Cost & BOQ Engine
+                      <DollarSign className="w-4 h-4" /> Property Sales
                     </button>
 
                     <button
-                      onClick={() => setActiveTab("accounts")}
+                      onClick={() => setActiveTab("units")}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
-                        activeTab === "accounts" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                        activeTab === "units" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
                       }`}
                     >
-                      <Wallet className="w-4 h-4" /> Profit Allocator
+                      <Layers className="w-4 h-4" /> Unit Management
+                    </button>
+
+                    <button
+                      onClick={() => setActiveTab("profit")}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
+                        activeTab === "profit" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                      }`}
+                    >
+                      <Sliders className="w-4 h-4" /> Profit Allocator
                     </button>
 
                     <button
@@ -1016,21 +1014,39 @@ export default function App() {
                     </button>
 
                     <button
-                      onClick={() => setActiveTab("aicfo")}
-                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
-                        activeTab === "aicfo" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
-                      }`}
-                    >
-                      <MessageSquare className="w-4 h-4" /> AI CFO Advisor
-                    </button>
-
-                    <button
                       onClick={() => setActiveTab("marketing")}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
                         activeTab === "marketing" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
                       }`}
                     >
-                      <Megaphone className="w-4 h-4 text-sky-450" /> Marketing & Growth
+                      <Megaphone className="w-4 h-4" /> Marketing & Growth
+                    </button>
+
+                    <button
+                      onClick={() => setActiveTab("aicfo")}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
+                        activeTab === "aicfo" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                      }`}
+                    >
+                      <Sparkles className="w-4 h-4" /> AI CFO Advisor
+                    </button>
+
+                    <button
+                      onClick={() => setActiveTab("crm")}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
+                        activeTab === "crm" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                      }`}
+                    >
+                      <Users className="w-4 h-4" /> CRM & Leads
+                    </button>
+
+                    <button
+                      onClick={() => setActiveTab("investors")}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
+                        activeTab === "investors" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                      }`}
+                    >
+                      <Award className="w-4 h-4" /> Investor Management
                     </button>
 
                     <button
@@ -1039,7 +1055,7 @@ export default function App() {
                         activeTab === "admin" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-300 hover:bg-slate-905 hover:text-slate-100"
                       }`}
                     >
-                      <Settings className="w-4 h-4 text-emerald-400" /> Admin Command
+                      <Settings className="w-4 h-4 text-emerald-400" /> Admin Command Center
                     </button>
                   </nav>
                 </div>
@@ -1116,438 +1132,106 @@ export default function App() {
                 ) : (
                   <>
                     
-                    {/* TAB SECTION 1: DETAILED MULTI-UNIT PORTFOLIO */}
+                    {/* TAB SECTION 1: DASHBOARD OVERVIEW */}
                     {activeTab === "dashboard" && (
-                      <div className="space-y-6">
-                        
-                        {/* FIRST BENTO ROW: BUSINESS HIGHLIGHTS */}
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                          <div className="bg-slate-950 p-6 rounded-3xl border border-slate-800 flex items-center justify-between">
-                            <div>
-                              <span className="text-[10px] text-slate-400 font-bold block uppercase tracking-wider font-mono">TOTAL ACTIVE PROJECTS</span>
-                              <h4 className="text-2xl font-black text-white font-mono mt-1">{projectsList.filter(p => p.status === "Active").length}</h4>
-                            </div>
-                            <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center">
-                              <Building className="w-5 h-5" />
-                            </div>
-                          </div>
-
-                          <div className="bg-slate-950 p-6 rounded-3xl border border-slate-800 flex items-center justify-between">
-                            <div>
-                              <span className="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">TOTAL INFLOW REVENUES</span>
-                              <h4 className="text-2xl font-black text-emerald-400 font-mono mt-1">Rs. {financials.revenueThisMonth.toLocaleString()}</h4>
-                            </div>
-                            <div className="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center">
-                              <DollarSign className="w-5 h-5" />
-                            </div>
-                          </div>
-
-                          <div className="bg-slate-950 p-6 rounded-3xl border border-slate-800 flex items-center justify-between">
-                            <div>
-                              <span className="text-[10px] text-slate-400 font-bold block uppercase tracking-wider font-mono">LOCKED NET MARGIN</span>
-                              <h4 className="text-2xl font-black text-white font-mono mt-1">Rs. {financials.profitThisMonth.toLocaleString()}</h4>
-                            </div>
-                            <div className="w-10 h-10 bg-indigo-500/10 text-indigo-400 rounded-2xl flex items-center justify-center">
-                              <TrendingUp className="w-5 h-5" />
-                            </div>
-                          </div>
-
-                          <div className="bg-slate-950 p-6 rounded-3xl border border-slate-800 flex items-center justify-between">
-                            <div>
-                              <span className="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">DISCIPLINE SCORE</span>
-                              <h4 className="text-2xl font-black text-white font-mono mt-1">{financials.disciplineScore}%</h4>
-                            </div>
-                            <div className="w-10 h-10 bg-purple-500/10 text-purple-400 rounded-2xl flex items-center justify-center">
-                              <Award className="w-5 h-5" />
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* RENDER EMBEDDED DASHBOARD WORKSPACE */}
-                        <div className="bg-slate-950 p-1 rounded-[32px] border border-slate-800/80 shadow-xl">
-                          <Dashboard
-                            financials={financials}
-                            allocations={allocations}
-                            onReceiveRevenue={handleReceiveRevenue}
-                            onUpdateAllocations={handleUpdateAllocations}
-                            properties={properties}
-                            onUpdateProperties={setProperties}
-                            revenueHeads={revenueHeads}
-                            onTriggerPropertySale={handleTriggerPropertySale}
-                          />
-                        </div>
-                      </div>
-                    )}
-
-                    {/* TAB SECTION 2: COMPREHENSIVE PROJECT MANAGEMENT */}
-                    {activeTab === "projects" && (
-                      <div className="space-y-6">
-                        
-                        {/* HEADING SECTION */}
-                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-950 p-6 rounded-3xl border border-slate-800">
-                          <div>
-                            <span className="text-emerald-500 text-[10px] uppercase font-bold tracking-widest flex items-center gap-1 font-mono">
-                              <Briefcase className="w-3.5 h-3.5" /> MODULE 4: REAL-TIME PROJECTS LEDGER
-                            </span>
-                            <h2 className="text-2xl font-black text-white mt-1">Projects & Layouts Registry</h2>
-                            <p className="text-xs text-slate-400 mt-0.5">Initialize, edit details, duplicate properties structures, and track profit margin percentages.</p>
-                          </div>
-
-                          <button
-                            onClick={() => {
-                              setEditingProjectId(null);
-                              // Reset form
-                              setProjName("");
-                              setProjClient("");
-                              setProjLocation("");
-                              setIsCreatingProject(!isCreatingProject);
-                            }}
-                            className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black py-2.5 px-4 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-lg shadow-emerald-500/10 transition-all"
-                          >
-                            {isCreatingProject ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
-                            {isCreatingProject ? "Cancel Form" : "Create New Project"}
-                          </button>
-                        </div>
-
-                        {/* CONDITIONAL ADD/EDIT PROJECTS FORM */}
-                        {isCreatingProject && (
-                          <form onSubmit={handleSaveProject} className="bg-slate-950 p-6 border border-slate-800 rounded-3xl space-y-4 animate-slide-up text-xs text-slate-300">
-                            <h3 className="text-sm font-black text-center text-white border-b border-slate-850 pb-2">
-                              {editingProjectId ? "Modify Active Project Parameters" : "Register New Construction Venture"}
-                            </h3>
-
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                              <div className="space-y-1">
-                                <label className="font-bold text-slate-400 block">Project Name (Required)</label>
-                                <input
-                                  type="text"
-                                  required
-                                  value={projName}
-                                  onChange={(e) => setProjName(e.target.value)}
-                                  placeholder="e.g. Centaurus Sector B"
-                                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-white placeholder-slate-600 focus:outline-none"
-                                />
-                              </div>
-
-                              <div className="space-y-1">
-                                <label className="font-bold text-slate-400 block">Client name (Required)</label>
-                                <input
-                                  type="text"
-                                  required
-                                  value={projClient}
-                                  onChange={(e) => setProjClient(e.target.value)}
-                                  placeholder="e.g. Al-Bari Developers"
-                                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-white placeholder-slate-600 focus:outline-none"
-                                />
-                              </div>
-
-                              <div className="space-y-1">
-                                <label className="font-bold text-slate-400 block">Geographic Location (PKR Region)</label>
-                                <input
-                                  type="text"
-                                  value={projLocation}
-                                  onChange={(e) => setProjLocation(e.target.value)}
-                                  placeholder="e.g. کشمیر پوائنٹ، مری"
-                                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-white placeholder-slate-600"
-                                />
-                              </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                              <div className="space-y-1">
-                                <label className="font-bold text-slate-400 block">Project Category Type</label>
-                                <select
-                                  value={projType}
-                                  onChange={(e) => setProjType(e.target.value as any)}
-                                  className="w-full bg-slate-900 border border-slate-850 rounded-xl px-3 py-2 text-white"
-                                >
-                                  <option value="Residential">Residential Villa/House</option>
-                                  <option value="Commercial">Commercial Commercial Building</option>
-                                  <option value="Industrial">Industrial Factory/Warehouse</option>
-                                  <option value="Interior Design">Interior Design Design Mock</option>
-                                  <option value="Architecture">Architecture Architectural CAD</option>
-                                  <option value="Construction">Construction Masonry Contract</option>
-                                </select>
-                              </div>
-
-                              <div className="space-y-1">
-                                <label className="font-bold text-slate-400 block">Covered Area (Sq.Ft)</label>
-                                <input
-                                  type="number"
-                                  value={projCoveredArea}
-                                  onChange={(e) => setProjCoveredArea(Math.max(1, Number(e.target.value)))}
-                                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono"
-                                />
-                              </div>
-
-                              <div className="space-y-1">
-                                <label className="font-bold text-slate-400 block">Number of Floors</label>
-                                <input
-                                  type="number"
-                                  value={projFloors}
-                                  onChange={(e) => setProjFloors(Math.max(1, Number(e.target.value)))}
-                                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono"
-                                />
-                              </div>
-
-                              <div className="space-y-1">
-                                <label className="font-bold text-slate-400 block">Expected Selling Price (PKR)</label>
-                                <input
-                                  type="number"
-                                  required
-                                  value={projSellingPrice}
-                                  onChange={(e) => setProjSellingPrice(e.target.value)}
-                                  placeholder="45000000"
-                                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono"
-                                />
-                              </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                              <div className="space-y-1">
-                                <label className="font-bold text-slate-400 block">Estimated Cost Budget (PKR)</label>
-                                <input
-                                  type="number"
-                                  required
-                                  value={projEstimatedCost}
-                                  onChange={(e) => setProjEstimatedCost(e.target.value)}
-                                  placeholder="32000000"
-                                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono"
-                                />
-                              </div>
-
-                              <div className="space-y-1">
-                                <label className="font-bold text-slate-400 block font-sans">Project Start Date</label>
-                                <input
-                                  type="date"
-                                  value={projStartDate}
-                                  onChange={(e) => setProjStartDate(e.target.value)}
-                                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono"
-                                />
-                              </div>
-
-                              <div className="space-y-1">
-                                <label className="font-bold text-slate-400 block font-sans">Project Expected Completion Date</label>
-                                <input
-                                  type="date"
-                                  value={projCompletionDate}
-                                  onChange={(e) => setProjCompletionDate(e.target.value)}
-                                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono"
-                                />
-                              </div>
-                            </div>
-
-                            <button
-                              type="submit"
-                              className="w-full bg-emerald-500 hover:bg-emerald-450 text-slate-950 font-black py-3 rounded-xl block cursor-pointer"
-                            >
-                              Sync Project to Ledgers File
-                            </button>
-                          </form>
-                        )}
-
-                        {/* LIST FILTERS & ACTIONS FOR PROJECTS */}
-                        <div className="flex flex-col md:flex-row gap-3 items-center">
-                          <div className="flex-1 flex gap-2 w-full">
-                            <input
-                              type="text"
-                              placeholder="Search registered venture name, clients..."
-                              value={projectSearch}
-                              onChange={(e) => setProjectSearch(e.target.value)}
-                              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500"
-                            />
-                          </div>
-
-                          <div className="flex gap-2 shrink-0 w-full md:w-auto">
-                            <select
-                              value={projectTypeFilter}
-                              onChange={(e) => setProjectTypeFilter(e.target.value)}
-                              className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white"
-                            >
-                              <option value="All">All Categories</option>
-                              <option value="Residential">Residential</option>
-                              <option value="Commercial">Commercial</option>
-                              <option value="Industrial">Industrial</option>
-                              <option value="Architecture">Architecture</option>
-                            </select>
-
-                            <button
-                              onClick={() => setProjectArchiveStatus(projectArchiveStatus === "active" ? "archived" : "active")}
-                              className="bg-slate-950 hover:bg-slate-900 border border-slate-800 text-xs px-3 py-2 rounded-xl text-slate-300 flex items-center gap-1.5"
-                            >
-                              <Archive className="w-4 h-4" />
-                              {projectArchiveStatus === "active" ? "View Archive" : "View Active"}
-                            </button>
-                          </div>
-                        </div>
-
-                        {/* PROJECTS GRID CARD DISPLAY */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                          {filteredProjects.map((p) => (
-                            <div key={p.id} className="bg-slate-950 rounded-3xl p-6 border border-slate-800/80 hover:border-slate-700 transition-all flex flex-col justify-between space-y-4">
-                              <div className="space-y-2">
-                                <div className="flex justify-between items-start">
-                                  <span className="px-2.5 py-0.5 rounded-full text-[9px] font-black bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 tracking-wider">
-                                    {p.type}
-                                  </span>
-                                  <span className={`text-[10px] font-bold ${
-                                    p.status === "Completed" ? "text-blue-400" : p.status === "On Hold" ? "text-slate-505" : "text-emerald-400 animate-pulse"
-                                  }`}>
-                                    ● {p.status}
-                                  </span>
-                                </div>
-                                
-                                <h4 className="font-extrabold text-white text-md tracking-tight leading-snug">{p.name}</h4>
-                                <p className="text-xs text-slate-400">Client: <strong className="text-slate-200">{p.clientName}</strong></p>
-                                <span className="text-[10px] text-slate-500 flex items-center gap-1">
-                                  <MapPin className="w-3.5 h-3.5" /> {p.location}
-                                </span>
-                              </div>
-
-                              <div className="bg-slate-900/60 p-4 rounded-2xl border border-slate-850 space-y-2 font-sans">
-                                <div className="flex justify-between text-[11px]">
-                                  <span className="text-slate-400">Total Valuation Budget</span>
-                                  <span className="font-bold text-white font-mono">Rs. {p.sellingPrice.toLocaleString()}</span>
-                                </div>
-                                <div className="flex justify-between text-[11px]">
-                                  <span className="text-slate-405">Expected Structural Margin</span>
-                                  <span className="font-bold text-emerald-400 font-mono">{p.profitMargin}% MTD</span>
-                                </div>
-                                <div className="border-t border-slate-800 pt-1.5 mt-1.5 flex justify-between text-[10px] text-slate-500">
-                                  <span>Start: {p.startDate}</span>
-                                  <span>End: {p.completionDate}</span>
-                                </div>
-                              </div>
-
-                              {/* ACTIONS ON CARDS */}
-                              <div className="flex gap-1 pt-1 justify-end border-t border-slate-850 mt-2">
-                                <button
-                                  onClick={() => handleDuplicateProject(p)}
-                                  className="p-1.5 hover:bg-slate-800 rounded text-slate-400 hover:text-white transition-colors"
-                                  title="Duplicate Scheme"
-                                >
-                                  <Copy className="w-3.5 h-3.5" />
-                                </button>
-                                <button
-                                  onClick={() => handleArchiveProject(p.id, p.name)}
-                                  className="p-1.5 hover:bg-slate-800 rounded text-slate-400 hover:text-white transition-colors"
-                                  title={p.status === "On Hold" ? "Activate Unit" : "Archive Unit"}
-                                >
-                                  <Archive className="w-3.5 h-3.5" />
-                                </button>
-                                <button
-                                  onClick={() => handleEditProjectClick(p)}
-                                  className="p-1.5 hover:bg-slate-800 rounded text-slate-400 hover:text-white transition-colors"
-                                  title="Edit Ledger params"
-                                >
-                                  <Settings className="w-3.5 h-3.5" />
-                                </button>
-                                <button
-                                  onClick={() => handleDeleteProject(p.id, p.name)}
-                                  className="p-1.5 hover:bg-slate-800 rounded text-red-450 hover:text-red-400"
-                                  title="Delete Permanent ledger"
-                                >
-                                  <Trash2 className="w-3.5 h-3.5" />
-                                </button>
-                              </div>
-                            </div>
-                          ))}
-
-                          {filteredProjects.length === 0 && (
-                            <div className="col-span-3 text-center p-12 bg-slate-950 rounded-[32px] border border-slate-800 text-slate-500 italic text-xs">
-                              No matching projects cataloged in active directories. Register one now!
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* TAB SECTION 3: CONSTRUCTION COST ESTIMATOR */}
-                    {activeTab === "cost" && (
-                      <ConstructionCostIntelligence 
-                        materialRates={materialRates}
-                        laborRates={laborRates}
-                        activeProject={selectedProject}
-                        onAddProjectCostExpense={handleAddProjectCostExpense}
-                      />
-                    )}
-
-                    {/* TAB SECTION 4: REAL-TIME ACCOUNTS ALLOCATOR */}
-                    {activeTab === "accounts" && (
-                      <div className="space-y-6">
-                        <div className="bg-slate-950 p-6 rounded-3xl border border-slate-800">
-                          <span className="text-emerald-500 text-[10px] uppercase font-bold tracking-widest block font-mono">MODULE 5: REAL-TIME ACCOUNTS</span>
-                          <h2 className="text-2xl font-black text-white mt-0.5">Automated Profit Allocator</h2>
-                          <p className="text-xs text-slate-400 mt-0.5">Simulate recurring inflows allocation percentages securely relative to corporate targets.</p>
-                        </div>
-
-                        <div className="bg-slate-950 p-1 rounded-[32px] border border-slate-800/80 shadow-xl">
-                          <AccountManagement
-                            financials={financials}
-                            allocations={allocations}
-                            employees={employees}
-                            campaigns={campaigns}
-                            reminders={reminders}
-                            onUpdateAllocations={handleUpdateAllocations}
-                            onOptimizeEmployee={handleOptimizeEmployee}
-                            onToggleReminder={handleToggleReminder}
-                          />
-                        </div>
-                      </div>
-                    )}
-
-                    {/* TAB SECTION 5: MODULAR BUSINESS REPORTS */}
-                    {activeTab === "reports" && (
-                      <ReportsModule
+                      <Dashboard
                         financials={financials}
-                        employees={employees}
-                        campaigns={campaigns}
-                        expenses={expenses}
+                        revenueHeads={revenueHeads}
                         projects={projectsList}
-                        materialRates={materialRates}
-                        laborRates={laborRates}
+                        units={unitsList}
+                        sales={salesList}
+                        leads={leadsList}
+                        onTriggerQuickSale={handleTriggerQuickSale}
                       />
                     )}
 
-                    {/* TAB SECTION 6: AI CFO ADVISORY INQUIRIES */}
-                    {activeTab === "aicfo" && (
-                      <div className="space-y-6">
-                        <div className="bg-slate-950 p-6 rounded-3xl border border-slate-850">
-                          <span className="text-emerald-500 text-[10px] uppercase font-bold block font-mono tracking-widest">MODULE 7: AI CONSTRUCTION INTELLIGENCE</span>
-                          <h2 className="text-2xl font-black text-white mt-0.5 font-sans">AI Construction Advisor Chat</h2>
-                          <p className="text-xs text-slate-400 mt-1">Directly consult our specialized neural engine for concrete estimations, structural logistics, and profit locks advice.</p>
-                        </div>
-                        
-                        <AICFOAssistant financials={financials} />
-                      </div>
+                    {/* TAB SECTION 2: PROJECT REGISTRY */}
+                    {activeTab === "projects" && (
+                      <ProjectInventory
+                        projects={projectsList}
+                        onCreateProject={handleCreateProject}
+                      />
                     )}
-
-                    {/* TAB SECTION 7: INTEGRATED MARKETING & GROWTH FUND TRACKER */}
-                    {activeTab === "marketing" && (
-                      <MarketingFundModule
+                     
+                    {/* TAB SECTION 3: PROPERTY SALES WORKFLOW */}
+                    {activeTab === "sales" && (
+                      <PropertySales
+                        sales={salesList}
+                        units={unitsList}
+                        projects={projectsList}
+                        onTriggerSale={handleAddNewSale}
+                      />
+                    )}
+ 
+                    {/* TAB SECTION 4: UNIT MANAGEMENT REGISTRY */}
+                    {activeTab === "units" && (
+                      <UnitManagement
+                        units={unitsList}
+                        projects={projectsList}
+                        onAddUnit={handleAddUnit}
+                        onUpdateUnitStatus={handleUpdateUnitStatus}
+                      />
+                    )}
+ 
+                    {/* TAB SECTION 5: REVENUE SPLITTER & PROFIT ALLOCATOR */}
+                    {activeTab === "profit" && (
+                      <ProfitAllocator
+                        revenueHeads={revenueHeads}
+                        onUpdateHeads={setRevenueHeads}
+                      />
+                    )}
+ 
+                    {/* TAB SECTION 3: CONSTRUCTION COST ESTIMATOR */}
+                    {/* TAB SECTION 6: BI & ANALYTICAL REPORTS */}
+                    {activeTab === "reports" && (
+                      <BusinessReports
+                        projects={projectsList}
+                        units={unitsList}
+                        sales={salesList}
+                        investors={investorsList}
+                        revenueHeads={revenueHeads}
                         campaigns={campaigns}
-                        onUpdateCampaigns={setCampaigns}
-                        marketingFundHead={revenueHeads.find(h => h.id === "marketing") || {
-                          id: "marketing",
-                          name: "Marketing & Growth Fund",
-                          percentage: 10,
-                          balance: 1000000,
-                          enabled: true,
-                          order: 2,
-                          purpose: ""
-                        }}
-                        onUpdateFundBalance={(diffAmt) => {
-                          setRevenueHeads(prev => prev.map(h => {
-                            if (h.id === "marketing") {
-                              return { ...h, balance: Math.max(0, h.balance + diffAmt) };
-                            }
-                            return h;
-                          }));
-                        }}
                       />
                     )}
-
-                    {/* TAB SECTION 8: BACK-OFFICE OPERATION CONTROLS */}
+ 
+                    {/* TAB SECTION 7: MARKETING INSIGHTS & LEADS ORIGINATION */}
+                    {activeTab === "marketing" && (
+                      <MarketingGrowth
+                        campaigns={campaigns}
+                        leads={leadsList}
+                        onAddCampaign={handleAddCampaign}
+                      />
+                    )}
+ 
+                    {/* TAB SECTION 8: AI CFO STRATEGIC ADVISORY */}
+                    {activeTab === "aicfo" && (
+                      <AICFOAdvisor
+                        projects={projectsList}
+                        units={unitsList}
+                        sales={salesList}
+                        revenueHeads={revenueHeads}
+                      />
+                    )}
+ 
+                    {/* TAB SECTION 9: CUSTOMER RELATIONSHIP MANAGEMENT */}
+                    {activeTab === "crm" && (
+                      <CRMLeads
+                        leads={leadsList}
+                        onAddLead={handleAddLead}
+                        onUpdateLeadStatus={handleUpdateLeadStatus}
+                      />
+                    )}
+ 
+                    {/* TAB SECTION 10: PORTFOLIO INVESTOR MANAGEMENT */}
+                    {activeTab === "investors" && (
+                      <InvestorManagement
+                        investors={investorsList}
+                        onAddInvestor={handleAddInvestor}
+                        onAddPayout={handleAddPayout}
+                      />
+                    )}
+ 
+                    {/* TAB SECTION 11: SAAS ADMIN CONTROL CENTER */}
                     {activeTab === "admin" && (
                       <AdminPanel
                         users={users}

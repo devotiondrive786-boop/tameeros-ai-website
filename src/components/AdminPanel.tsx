@@ -21,7 +21,7 @@ import {
   CheckCircle2,
   Sparkles
 } from "lucide-react";
-import { UserProfile, MaterialRate, LaborRate, ActivityLog, FAQItem, BlogPost, Project, RevenueHead, BrandingConfig } from "../types";
+import { UserProfile, MaterialRate, LaborRate, ActivityLog, FAQItem, BlogPost, RealEstateProject, RevenueHead, BrandingConfig } from "../types";
 import Logo from "./Logo";
 
 interface AdminPanelProps {
@@ -37,7 +37,7 @@ interface AdminPanelProps {
   onUpdateFAQs: React.Dispatch<React.SetStateAction<FAQItem[]>>;
   blogs: BlogPost[];
   onUpdateBlogs: React.Dispatch<React.SetStateAction<BlogPost[]>>;
-  projects: Project[];
+  projects: RealEstateProject[];
   revenueHeads: RevenueHead[];
   onUpdateRevenueHeads: React.Dispatch<React.SetStateAction<RevenueHead[]>>;
   branding: BrandingConfig;
@@ -1124,7 +1124,8 @@ export default function AdminPanel({
                   balance: 0,
                   enabled: true,
                   order: localHeads.length + 1,
-                  purpose: newHeadPurpose || "Custom corporate financial reserve head."
+                  purpose: newHeadPurpose || "Custom corporate financial reserve head.",
+                  locked: false
                 };
                 setLocalHeads(prev => [...prev, newSegment]);
                 setNewHeadName("");

@@ -1,26 +1,59 @@
-export interface Financials {
-  revenueToday: number;
-  revenueThisMonth: number;
-  profitThisMonth: number;
-  cashAvailable: number;
-  disciplineScore: number;
-  expenseRatio: number;
-  growthScore: number;
-  taxAccount: number;
-  marketingAccount: number;
-  profitAccount: number;
-  payrollAccount: number;
-  operationsAccount: number;
-  taxYtd: number;
-  taxLiabilityEstimated: number;
+export interface RealEstateProject {
+  id: string;
+  name: string;
+  developerName: string;
+  location: string;
+  city: string;
+  status: "Planning" | "Launched" | "Under Construction" | "Completed";
+  totalArea: string; // e.g. "12 Kanal" or "45,000 Sq.Ft"
+  launchDate: string;
+  projectType: "Commercial" | "Residential";
+  // Commercial specifications
+  buildingName?: string;
+  totalFloors?: number;
+  totalShops?: number;
+  totalOffices?: number;
+  totalApartments?: number;
 }
 
-export interface AccountAllocation {
-  taxPercent: number;
-  marketingPercent: number;
-  profitPercent: number;
-  payrollPercent: number;
-  operationsPercent: number;
+export interface ProjectUnit {
+  id: string;
+  projectId: string; // references RealEstateProject
+  projectName: string; // cache project name
+  unitType: "Shop" | "Office" | "Apartment" | "Plot";
+  unitNumber: string; // e.g., "Shop-101", "Plot-45"
+  floorNumber?: string; // commercial
+  block?: string; // e.g., "A-Block", "B-Block"
+  facing?: string; // e.g., "Corner", "Main Boulevard"
+  corner?: boolean;
+  doubleRoad?: boolean;
+  parkFacing?: boolean;
+  mainBoulevard?: boolean;
+  commercialFacing?: boolean;
+  possessionReady?: boolean;
+  size: string; // e.g., "5 Marla" or "320 Sq.Ft"
+  sellingRate: number; // rate per Sq.Ft or Marla
+  costPrice: number;
+  sellingPrice: number;
+  bookingAmount: number;
+  monthlyInstallment: number;
+  status: "Available" | "Reserved" | "Sold";
+}
+
+export interface PropertySale {
+  id: string;
+  buyerName: string;
+  cnic: string;
+  mobileNumber: string;
+  projectId: string;
+  projectName: string;
+  unitId: string;
+  unitNumber: string;
+  unitType: string;
+  saleDate: string;
+  salePrice: number;
+  paymentPlan: string; // payment details
+  allocatedAmounts?: { [headId: string]: number }; // allocated to different heads
 }
 
 export interface RevenueHead {
@@ -31,28 +64,29 @@ export interface RevenueHead {
   enabled: boolean;
   order: number;
   purpose: string;
+  locked: boolean;
 }
 
-export type ExpenseCategory = "Essential" | "Growth" | "Not Required Now";
-
-export interface Expense {
+export interface Lead {
   id: string;
-  title: string;
-  amount: number;
-  category: ExpenseCategory;
-  account: string;
-  date: string;
-  status: "Approved" | "Blocked" | "Pending";
-  vendor?: string;
+  fullName: string;
+  mobileNumber: string;
+  email: string;
+  companyName?: string;
+  leadSource: "Facebook" | "Google" | "YouTube" | "TikTok" | "Website" | "Referral";
+  status: "New Lead" | "Interested Buyer" | "Investor" | "Follow-Up" | "Site Visit Done";
+  projectNameOfInterest?: string;
+  notes?: string;
+  createdAt: string;
 }
 
-export interface Employee {
+export interface Investor {
   id: string;
   name: string;
-  role: string;
-  salary: number;
-  attendance: string; // "98%"
-  isOptimized?: boolean;
+  investmentAmount: number;
+  sharePercentage: number;
+  profitShare: number;
+  payoutHistory: { id: string; date: string; amount: number; description: string }[];
 }
 
 export interface Campaign {
@@ -60,106 +94,9 @@ export interface Campaign {
   name: string;
   budget: number;
   spent: number;
-  roi: number; // e.g. 2.4 (2.4x)
+  roi: number; // multiplier e.g. 3.4x
   leadsGenerated: number;
   status: "Active" | "Completed" | "Paused";
-}
-
-export interface Reminder {
-  id: string;
-  title: string;
-  dueDate: string;
-  amount: number;
-  completed: boolean;
-}
-
-export interface Goal {
-  revenueGoal: number;
-  profitGoal: number;
-  expenseLimit: number;
-  savingsGoal: number;
-}
-
-export interface ChatMessage {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-  timestamp: string;
-}
-
-export interface Leak {
-  id: string;
-  title: string;
-  description: string;
-  severity: "warning" | "danger";
-  account: string;
-  amountStr: string;
-  action: string;
-}
-
-export interface Property {
-  id: string;
-  name: string;
-  type: "Residential" | "Commercial" | "Apartment" | "Villa" | "Retail";
-  unitNumber: string;
-  acquisitionCost: number;
-  monthlyRent: number;
-  monthlyMaintenance: number;
-  status: "Rented" | "Vacant" | "Under Maintenance" | "Sold Out";
-  tenantName?: string;
-}
-
-export interface WorkforceSuggestion {
-  id: string;
-  task: string;
-  role: string;
-  automationPath: string;
-  potentialSavingStr: string;
-  feasibility: "High" | "Medium" | "Low";
-}
-
-export interface Project {
-  id: string;
-  name: string;
-  clientName: string;
-  location: string;
-  type: "Residential" | "Commercial" | "Industrial" | "Interior Design" | "Architecture" | "Construction";
-  sellingPrice: number;
-  estimatedCost: number;
-  profitMargin: number; // calculated or inputted
-  startDate: string;
-  completionDate: string;
-  status: "Active" | "Completed" | "On Hold";
-  currentExpenses: number;
-  actualProfit: number;
-  cashFlow: number;
-}
-
-export interface MaterialRate {
-  id: string;
-  name: string;
-  category: "Structures" | "Finishes" | "Services";
-  unit: string;
-  rate: number;
-  lastUpdated: string;
-}
-
-export interface LaborRate {
-  id: string;
-  role: string;
-  category: "Masonry" | "Electrical" | "Plumbing" | "Finishing";
-  unit: string;
-  rate: number;
-}
-
-export interface BOQItem {
-  id: string;
-  category: string;
-  description: string;
-  unit: string;
-  quantity: number;
-  rate: number;
-  amount: number;
 }
 
 export interface UserProfile {
@@ -199,16 +136,50 @@ export interface FAQItem {
 export interface BrandingConfig {
   companyName: string;
   tagline: string;
-  primaryColor: string; // e.g. "emerald", "sky", "terracotta", "custom"
-  logoColor1: string; // orange grad start
-  logoColor2: string; // orange grad end
-  logoColor3: string; // red grad start
-  logoColor4: string; // red grad end
-  logoColor5: string; // blue grad start
-  logoColor6: string; // blue grad end
+  primaryColor: string; // "emerald", "sky", "terracotta", "mint", "amethyst", "custom"
+  logoColor1: string;
+  logoColor2: string;
+  logoColor3: string;
+  logoColor4: string;
+  logoColor5: string;
+  logoColor6: string;
   seoTitle: string;
   seoDescription: string;
   seoKeywords: string;
 }
 
+export interface AdminUser {
+  email: string;
+  role: "Super Admin" | "Finance Admin" | "Sales Admin" | "Marketing Admin" | "Project Admin";
+}
 
+export interface MaterialRate {
+  id: string;
+  name: string;
+  unit: string;
+  rate: number;
+  lastUpdated: string;
+  category?: string;
+}
+
+export interface LaborRate {
+  id: string;
+  role: string;
+  unit: string;
+  rate: number;
+  lastUpdated: string;
+  category?: string;
+}
+
+export interface Financials {
+  revenueToday: number;
+  revenueThisMonth: number;
+  profitThisMonth: number;
+  cashAvailable: number;
+  taxAccount: number;
+  marketingAccount: number;
+  profitAccount: number;
+  payrollAccount: number;
+  operationsAccount: number;
+  disciplineScore: number;
+}

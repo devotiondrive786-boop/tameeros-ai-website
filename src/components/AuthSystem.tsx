@@ -211,9 +211,29 @@ export default function AuthSystem({ onLoginSuccess, users, branding }: AuthSyst
 
             <button
               onClick={handleGoogleAuth}
-              className="w-full bg-blue-900/30 border border-blue-800/40 text-blue-300 text-xs font-bold py-2.5 rounded-xl hover:bg-blue-900/40 transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="w-full bg-blue-900/30 border border-blue-800/40 text-blue-300 text-xs font-bold py-2.5 rounded-xl hover:bg-blue-900/40 transition-all cursor-pointer flex items-center justify-center gap-2 font-sans"
             >
               🔵 Continue with Google Workspace
+            </button>
+
+            <button
+              onClick={() => {
+                const linkedInUser: UserProfile = {
+                  id: `u_li_${Date.now()}`,
+                  name: "Danish Alfalah (LinkedIn Secure Auth)",
+                  companyName: "Alfalah Ventures",
+                  email: "developer.linkedin@company.pk",
+                  phoneNumber: "+92 300 0000000",
+                  status: "Active",
+                  role: "User",
+                  membershipStatus: "Approved",
+                  remainingDays: 30
+                };
+                onLoginSuccess(linkedInUser);
+              }}
+              className="w-full bg-slate-900 border border-slate-800 text-sky-400 text-xs font-bold py-2.5 rounded-xl hover:bg-slate-850 transition-all cursor-pointer flex items-center justify-center gap-2 font-sans"
+            >
+              💼 Continue with LinkedIn Business
             </button>
           </div>
         )}
