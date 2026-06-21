@@ -107,7 +107,7 @@ export default function AdminPanel({
   const handleApproveMembership = (userId: string) => {
     onUpdateUsers(prev => prev.map(u => {
       if (u.id === userId) {
-        onAddActivityLog(`Approved premium Rs. 10,000 subscription for ${u.name} (${u.companyName})`);
+        onAddActivityLog(`Approved premium Rs. 100,000 subscription for ${u.name} (${u.companyName})`);
         return { 
           ...u, 
           membershipStatus: "Approved", 
@@ -349,7 +349,7 @@ export default function AdminPanel({
           <div className="border-b border-slate-850 pb-2">
             <h3 className="text-sm font-black text-white flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-emerald-400" />
-              JazzCash / Bank Receipt Verifications (Rs. 10,000 / month)
+              JazzCash / Bank Receipt Verifications (Rs. 100,000 / month)
             </h3>
             <p className="text-xs text-slate-400 mt-1">
               Cross-verify user-uploaded bank transactional proof screenshots with active ledger balances. Click approve to unlock instant premium flags.

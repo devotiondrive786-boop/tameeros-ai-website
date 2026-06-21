@@ -183,3 +183,44 @@ export interface Financials {
   operationsAccount: number;
   disciplineScore: number;
 }
+
+export interface TaxRule {
+  id: string;
+  name: string;
+  authority: "FBR" | "PRA" | "SRB" | "KPRA" | "BRA" | "ICT";
+  taxType: "CGT" | "236C" | "236K" | "ServiceTax" | "DeveloperService" | "ConstructionService" | "MarketingService" | "Consultancy" | "ProjectManagement" | "Withholding";
+  province: "Punjab" | "Sindh" | "KPK" | "Balochistan" | "Islamabad";
+  filerRate: number; // percentage
+  nonFilerRate: number; // percentage
+  effectiveFrom: string;
+  isActive: boolean;
+  category: "Buyer" | "Seller" | "Developer" | "Service" | "Other";
+}
+
+export interface TaxLog {
+  id: string;
+  timestamp: string;
+  adminEmail: string;
+  action: string; // e.g. "Create Rule", "Edit Rule", "Sync"
+  details: string;
+}
+
+export interface ProjectTaxStats {
+  projectId: string;
+  projectName: string;
+  totalTaxLiability: number;
+  taxPaid: number;
+  taxRemaining: number;
+  taxForecast: number;
+  complianceStatus: "Compliant" | "Watchlist" | "Risk";
+}
+
+export interface TaxNotification {
+  id: string;
+  title: string;
+  body: string;
+  timestamp: string;
+  type: "RuleChange" | "Deadline" | "ComplianceRisk" | "RegulatoryUpdate";
+  unread: boolean;
+}
+

@@ -126,6 +126,45 @@ export default function ProfitAllocator({
     setAllocationStatusAlert(null);
   };
 
+  const handleAutoBalance = () => {
+    const enabledHeads = revenueHeads.filter(h => h.enabled);
+    if (enabledHeads.length === 0) return;
+
+    const enabledSum = enabledHeads.reduce((s, h) => s + h.percentage, 0);
+    if (enabledSum === 0) {
+      const share = Math.floor(100 / enabledHeads.length);
+      let count = 0;
+      const updated = revenueHeads.map(h => {
+        if (h.enabled) {
+          count++;
+          return { ...h, percentage: count === enabledHeads.length ? 100 - (share * (enabledHeads.length - 1)) : share };
+        }
+        return h;
+      });
+      onUpdateHeads(updated);
+      setAllocationStatusAlert(null);
+      return;
+    }
+
+    let remainder = 100;
+    const updated = revenueHeads.map((h) => {
+      if (h.enabled) {
+        const isLastEnabled = enabledHeads[enabledHeads.length - 1].id === h.id;
+        if (isLastEnabled) {
+          return { ...h, percentage: remainder };
+        } else {
+          const val = Math.round((h.percentage / enabledSum) * 100);
+          remainder -= val;
+          return { ...h, percentage: val };
+        }
+      }
+      return h;
+    });
+
+    onUpdateHeads(updated);
+    setAllocationStatusAlert(null);
+  };
+
   return (
     <div className="space-y-6">
       
@@ -136,12 +175,23 @@ export default function ProfitAllocator({
           <p className="text-xs text-slate-400">Configure real-time automated revenue splits across FBR Levies, wages, contractor fees, and locked net corporate profits.</p>
         </div>
 
-        <button
-          onClick={handleResetToDefault}
-          className="text-[11px] font-mono border border-slate-800 text-slate-400 hover:text-white px-3 py-1.5 rounded-xl bg-slate-950/80 cursor-pointer"
-        >
-          Reset to Corporate Defaults
-        </button>
+        <div className="flex gap-2">
+          {totalPercentage !== 100 && (
+            <button
+              onClick={handleAutoBalance}
+              className="text-[11px] font-mono bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black px-3 py-1.5 rounded-xl cursor-pointer shadow-md shadow-emerald-500/10 transition-all"
+            >
+              ⚡ Auto-Balance to 100%
+            </button>
+          )}
+
+          <button
+            onClick={handleResetToDefault}
+            className="text-[11px] font-mono border border-slate-800 text-slate-400 hover:text-white px-3 py-1.5 rounded-xl bg-slate-950/80 cursor-pointer"
+          >
+            Reset to Corporate Defaults
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start font-sans">

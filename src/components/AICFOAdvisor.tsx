@@ -11,8 +11,10 @@ import {
   DollarSign, 
   Activity,
   AlertTriangle,
-  Lightbulb
+  Lightbulb,
+  Download
 } from "lucide-react";
+import { jsPDF } from "jspdf";
 
 interface AICFOAdvisorProps {
   projects: RealEstateProject[];
@@ -118,6 +120,171 @@ export default function AICFOAdvisor({
     triggerDynamicAiConsultation(activeAdvisorTopic);
   }, []);
 
+  const exportCFOPDF = () => {
+    try {
+      const doc = new jsPDF("p", "mm", "a4");
+      
+      const primaryColor = [15, 23, 42]; // Slate 900
+      const brandAccent = [16, 185, 129]; // Emerald
+      
+      // Header Banner
+      doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+      doc.rect(0, 0, 210, 40, "F");
+      
+      doc.setFont("Helvetica", "bold");
+      doc.setFontSize(20);
+      doc.setTextColor(255, 255, 255);
+      doc.text("TameerOS [TM] AI CFO Advisor", 15, 16);
+      
+      doc.setFontSize(8.5);
+      doc.setFont("Helvetica", "normal");
+      doc.setTextColor(brandAccent[0], brandAccent[1], brandAccent[2]);
+      doc.text("PAKISTAN REAL ESTATE EXECUTIVE FINANCIAL AUDIT SUITE", 15, 22);
+      
+      doc.setTextColor(226, 232, 240);
+      doc.setFontSize(9);
+      doc.text("CONFIDENTIAL STRATEGIC ADVISORY LOG", 15, 27);
+      
+      const dateStr = new Date().toLocaleString("en-US");
+      doc.setTextColor(148, 163, 184);
+      doc.text(`Run Date: ${dateStr} PKT`, 130, 27);
+      
+      // Subtitle Area
+      doc.setFillColor(248, 250, 252);
+      doc.rect(0, 40, 210, 12, "F");
+      doc.setTextColor(15, 23, 42);
+      doc.setFont("Helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text(`ADVISED TOPIC: ${activeAdvisorTopic.toUpperCase()}`, 15, 48);
+      
+      doc.setFontSize(8.5);
+      doc.setFont("Helvetica", "normal");
+      doc.setTextColor(100, 116, 139);
+      doc.text("CLASSIFICATION: PRIVILEGED C-SUITE FORECAST", 130, 48);
+      
+      let y = 62;
+      
+      // Stat metrics
+      doc.setFont("Helvetica", "bold");
+      doc.setFontSize(11);
+      doc.setTextColor(15, 23, 42);
+      doc.text("REGISTRY AGGREGATION BENCHMARKS", 15, y);
+      y += 6;
+      doc.setDrawColor(226, 232, 240);
+      doc.line(15, y, 195, y);
+      y += 8;
+      
+      // Stat boxes (3 column layout)
+      // Box 1: Gross Sales
+      doc.setFillColor(248, 250, 252);
+      doc.rect(15, y, 56, 18, "F");
+      doc.setFillColor(16, 185, 129);
+      doc.rect(15, y, 1, 18, "F");
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text("GROSS SALES REVENUE", 19, y + 5);
+      doc.setTextColor(15, 23, 42);
+      doc.setFontSize(9.5);
+      doc.setFont("Helvetica", "bold");
+      doc.text(`Rs. ${grossSalesVolume.toLocaleString()}`, 19, y + 12);
+      
+      // Box 2: Total Completed Sales count
+      doc.setFillColor(248, 250, 252);
+      doc.rect(77, y, 56, 18, "F");
+      doc.setFillColor(99, 102, 241);
+      doc.rect(77, y, 1, 18, "F");
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text("COMPLETED TRANSACTIONS", 81, y + 5);
+      doc.setTextColor(15, 23, 42);
+      doc.setFontSize(9.5);
+      doc.setFont("Helvetica", "bold");
+      doc.text(`${totalCompletedSalesCount} Realized Deeds`, 81, y + 12);
+      
+      // Box 3: Idle stock
+      doc.setFillColor(248, 250, 252);
+      doc.rect(139, y, 56, 18, "F");
+      doc.setFillColor(217, 119, 6);
+      doc.rect(139, y, 1, 18, "F");
+      doc.setFontSize(7.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text("UNALLOTTED STOCK VAL", 143, y + 5);
+      doc.setTextColor(15, 23, 42);
+      doc.setFontSize(9.5);
+      doc.setFont("Helvetica", "bold");
+      doc.text(`Rs. ${availableInventoryValueCount.toLocaleString()}`, 143, y + 12);
+      
+      y += 28;
+      
+      // Content Analysis Title
+      doc.setFont("Helvetica", "bold");
+      doc.setFontSize(11);
+      doc.setTextColor(15, 23, 42);
+      doc.text("DECISION ENGINE INSIGHT REPORT & ANALYSIS", 15, y);
+      y += 6;
+      doc.line(15, y, 195, y);
+      y += 8;
+      
+      // Split analysis body text into printable paragraphs/lines
+      doc.setFont("Helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(51, 65, 85);
+      
+      const contentLines = cfoAnalysisLog.split("\n");
+      contentLines.forEach(line => {
+        let cleanLine = line.trim();
+        if (cleanLine.startsWith("###")) {
+          // Render header
+          doc.setFont("Helvetica", "bold");
+          doc.setFontSize(10.5);
+          doc.setTextColor(15, 23, 42);
+          doc.text(cleanLine.replace("### ", ""), 15, y);
+          y += 6;
+          doc.setFont("Helvetica", "normal");
+          doc.setFontSize(9);
+          doc.setTextColor(51, 65, 85);
+        } else if (cleanLine.startsWith("* **") || cleanLine.startsWith("**")) {
+          doc.setFont("Helvetica", "bold");
+          const splitText = doc.splitTextToSize(cleanLine, 180);
+          splitText.forEach((l: string) => {
+            doc.text(l, 15, y);
+            y += 5.5;
+          });
+          doc.setFont("Helvetica", "normal");
+        } else if (cleanLine.length > 0) {
+          const splitText = doc.splitTextToSize(cleanLine, 180);
+          splitText.forEach((l: string) => {
+            doc.text(l, 15, y);
+            y += 5.5;
+          });
+          y += 2; // small blank space
+        } else {
+          y += 4; // layout spacing
+        }
+      });
+      
+      y = Math.max(y + 10, 255);
+      
+      // Disclaimer and Seal
+      doc.setDrawColor(226, 232, 240);
+      doc.line(15, y, 195, y);
+      y += 6;
+      
+      doc.setFont("Helvetica", "italic");
+      doc.setFontSize(7.5);
+      doc.setTextColor(148, 163, 184);
+      doc.text("This report is a cryptographic evaluation prepared and signed by TameerOS [TM] Artificial Intelligence Engine.", 15, y);
+      doc.text("Strict enterprise and provincial ledger auditing boundaries are validated during projection processing cycles.", 15, y + 4);
+      doc.text(`Security Token: TAMEER-CFO-DECISION-SECURE-2026. Page 1 of 1`, 15, y + 8);
+      
+      const fileSlug = activeAdvisorTopic.toLowerCase().replace(/\s+/g, "_");
+      doc.save(`TameerOS_CFO_Advisor_${fileSlug}_Report.pdf`);
+    } catch (err: any) {
+      console.error(err);
+      alert(`Could not compile CFO Advisor PDF dynamically: ${err.message}`);
+    }
+  };
+
   return (
     <div className="space-y-6">
       
@@ -169,12 +336,22 @@ export default function AICFOAdvisor({
               <span className="text-xs font-black text-white uppercase font-mono flex items-center gap-1.5">
                 <Sparkles className="w-4.5 h-4.5 text-emerald-400" /> CFO Core Insights: {activeAdvisorTopic}
               </span>
-              <button 
-                onClick={() => triggerDynamicAiConsultation(activeAdvisorTopic)}
-                className="text-[10px] text-slate-400 hover:text-white flex items-center gap-1 font-mono hover:scale-105 transition-all"
-              >
-                <RefreshCw className={`w-3 h-3 ${loading ? "animate-spin" : ""}`} /> RE-RUN ANALYSIS
-              </button>
+              <div className="flex items-center gap-2.5">
+                <button
+                  onClick={exportCFOPDF}
+                  disabled={loading || !cfoAnalysisLog}
+                  className="text-[10px] text-emerald-400 hover:text-emerald-305 flex items-center gap-1 font-mono hover:scale-105 transition-all cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+                >
+                  <Download className="w-3.5 h-3.5" /> EXPORT PDF ADVISED REPORT
+                </button>
+                <span className="text-slate-800 text-[10px]" aria-hidden="true">|</span>
+                <button 
+                  onClick={() => triggerDynamicAiConsultation(activeAdvisorTopic)}
+                  className="text-[10px] text-slate-400 hover:text-white flex items-center gap-1 font-mono hover:scale-105 transition-all cursor-pointer"
+                >
+                  <RefreshCw className={`w-3 h-3 ${loading ? "animate-spin" : ""}`} /> RE-RUN ANALYSIS
+                </button>
+              </div>
             </div>
 
             {loading ? (

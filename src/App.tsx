@@ -94,8 +94,18 @@ import InvestorManagement from "./components/InvestorManagement";
 import AdminPanel from "./components/AdminPanel";
 import AuthSystem from "./components/AuthSystem";
 import Logo from "./components/Logo";
+import TaxCenter from "./components/TaxCenter";
 
 export default function App() {
+  // Configurable payment credentials from VITE_ environment variables (with fallback values)
+  const envObj = (import.meta as any).env || {};
+  const ALFALAH_TITLE = envObj.VITE_ALFALAH_TITLE || "DIL NAWAZ";
+  const ALFALAH_ACCOUNT = envObj.VITE_ALFALAH_ACCOUNT || "57875001793118";
+  const ALFALAH_IBAN = envObj.VITE_ALFALAH_IBAN || "PK42ALFH5787005001793118";
+  const ALFALAH_SWIFT = envObj.VITE_ALFALAH_SWIFT || "ALFHPKKAXXX";
+  const ALFALAH_BRANCH = envObj.VITE_ALFALAH_BRANCH || "5787";
+  const JAZZCASH_MOBILE = envObj.VITE_JAZZCASH_MOBILE || "+92 322 8654411";
+
   // --- Real Estate SaaS Global States ---
   const [financials, setFinancials] = useState<Financials>({
     revenueToday: 1350000,
@@ -140,6 +150,7 @@ export default function App() {
   // Subscription Details
   const [subscriptionStatus, setSubscriptionStatus] = useState<"None" | "Pending" | "Approved" | "Rejected">("Approved");
   const [subscriptionExpiryDate, setSubscriptionExpiryDate] = useState<string | null>("2027-06-30");
+  const [selectedPlan, setSelectedPlan] = useState<"Premium" | "Enterprise">("Premium");
 
   // Real estate project details
   const [selectedProject, setSelectedProject] = useState<RealEstateProject | null>(projectsList[0]);
@@ -250,7 +261,7 @@ export default function App() {
 
   // Active view routers
   const [activeTab, setActiveTab] = useState<
-    "dashboard" | "projects" | "sales" | "units" | "profit" | "reports" | "marketing" | "aicfo" | "crm" | "investors" | "admin"
+    "dashboard" | "projects" | "sales" | "units" | "profit" | "reports" | "marketing" | "aicfo" | "crm" | "investors" | "admin" | "tax"
   >("dashboard");
 
   // Payments workflow temporary states
@@ -851,23 +862,47 @@ export default function App() {
 
                   {/* SCREEN 7: MEMBERSHIP SCREEN CHOOSE PLAN */}
                   {currentScreen === "subscription" && (
-                    <div className="flex-1 flex flex-col justify-between py-2 text-xs space-y-4">
+                    <div className="flex-1 flex flex-col justify-between py-2 text-xs space-y-3">
                       <div className="text-center font-sans space-y-1">
                         <Crown className="w-8 h-8 text-amber-500 mx-auto animate-bounce" />
-                        <h3 className="font-extrabold text-white text-md">TameerOS Premium Membership</h3>
-                        <p className="text-[10px] text-emerald-400 font-bold">Rs. 10,000 / month flat rate</p>
+                        <h3 className="font-extrabold text-white text-md">TameerOS™ AI Membership</h3>
+                        <p className="text-[10px] text-slate-400">Choose your workspace enterprise tier:</p>
                       </div>
 
-                      <div className="bg-slate-950 p-3 rounded-lg border border-slate-850 text-[10px] text-slate-400 space-y-1">
-                        <p>✅ Unlimited Projects ledger storage</p>
-                        <p>✅ Custom BOQs quantity outputs</p>
-                        <p>✅ 30-day corporate verification cycle</p>
-                        <p>✅ 24/7 AI CFO advisory chat logs</p>
+                      <div className="space-y-2">
+                        {/* Plan selectors */}
+                        <div 
+                          onClick={() => setSelectedPlan("Premium")}
+                          className={`p-2.5 rounded-lg border cursor-pointer transition-all ${selectedPlan === "Premium" ? "bg-slate-900 border-emerald-500" : "bg-slate-950 border-slate-850 hover:bg-slate-900"}`}
+                        >
+                          <div className="flex justify-between items-center">
+                            <span className="font-bold text-white text-[11px]">Premium Monthly</span>
+                            <span className="text-emerald-400 font-extrabold text-[10px]">Rs. 100,000/mo</span>
+                          </div>
+                          <p className="text-[9px] text-slate-500 mt-0.5">Unlimited Projects, Inventory, CRM & AI CFO</p>
+                        </div>
+
+                        <div 
+                          onClick={() => setSelectedPlan("Enterprise")}
+                          className={`p-2.5 rounded-lg border cursor-pointer transition-all ${selectedPlan === "Enterprise" ? "bg-slate-900 border-amber-500" : "bg-slate-950 border-slate-850 hover:bg-slate-900"}`}
+                        >
+                          <div className="flex justify-between items-center">
+                            <span className="font-bold text-white text-[11px]">Enterprise Annual</span>
+                            <span className="text-amber-400 font-extrabold text-[10px]">Rs. 1,000,000/yr</span>
+                          </div>
+                          <p className="text-[9px] text-slate-500 mt-0.5">White-label options, VIP priority support & more</p>
+                        </div>
+                      </div>
+
+                      <div className="bg-slate-950 p-2.5 rounded-lg border border-slate-850 text-[9.5px] text-slate-400 space-y-1">
+                        <p>✅ Unlimited commercial shops, offices & plots registry</p>
+                        <p>✅ Automations, Business reports & CRM</p>
+                        <p>✅ Secure offline-first transaction system</p>
                       </div>
 
                       <div className="space-y-2">
                         <button onClick={() => { setCurrentScreen("payment_method"); }} className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-2.5 rounded-lg text-xs">
-                          Proceed to Payment Screen
+                          Proceed with {selectedPlan} Plan
                         </button>
                         <button onClick={() => { setCurrentScreen("welcome"); }} className="w-full bg-transparent text-slate-500 text-center">Logout</button>
                       </div>
@@ -879,7 +914,9 @@ export default function App() {
                     <div className="flex-1 flex flex-col justify-between py-2 text-xs space-y-4">
                       <div>
                         <h3 className="font-extrabold text-white text-sm">Choose Payment Gateway</h3>
-                        <p className="text-[10px] text-slate-400 mt-0.5">Deposit exactly Rs. 10,000.</p>
+                        <p className="text-[10px] text-slate-400 mt-0.5">
+                          Amount due: <strong className="text-white">Rs. {selectedPlan === "Premium" ? "100,000" : "1,000,000"}</strong> ({selectedPlan})
+                        </p>
                       </div>
 
                       <div className="space-y-2.5">
@@ -897,33 +934,53 @@ export default function App() {
 
                   {/* SCREEN 8B: TRANSFER VERIFIER DETAILS SCREEN */}
                   {currentScreen === "payment_verification" && (
-                    <form onSubmit={handleVerificationSubmit} className="flex-1 flex flex-col justify-between py-1 text-xs space-y-3">
+                    <form onSubmit={handleVerificationSubmit} className="flex-1 flex flex-col justify-between py-1 text-xs space-y-2.5">
                       <div>
                         <h4 className="font-black text-white uppercase text-[10px]">Verification Proof upload</h4>
-                        <p className="text-[9.5px] text-slate-500">Gateway: <strong className="text-emerald-400 uppercase">{selectedPaymentMethod}</strong></p>
+                        <p className="text-[9.5px] text-slate-400">Gateway: <strong className="text-emerald-400 uppercase">{selectedPaymentMethod}</strong></p>
+                        <p className="text-[9.5px] text-slate-400">Amount due: <strong className="text-white">Rs. {selectedPlan === "Premium" ? "100,000" : "1,000,000"}</strong></p>
                       </div>
+
+                      {/* Display the correct payment credentials dynamically */}
+                      {selectedPaymentMethod === "JazzCash" ? (
+                        <div className="bg-slate-950 border border-slate-850 p-2.5 rounded-lg text-[9px] text-slate-350 space-y-1">
+                          <p className="text-center font-bold text-white uppercase tracking-wider text-[8px] text-amber-500">Fast JazzCash Mobile Wallet</p>
+                          <p>Account Mobile Number:</p>
+                          <p className="font-mono text-white text-center text-xs bg-slate-900 border border-slate-800 py-1 rounded">{JAZZCASH_MOBILE}</p>
+                          <p className="text-[8px] text-center text-slate-500">Instant manual verification within 1 hour.</p>
+                        </div>
+                      ) : (
+                        <div className="bg-slate-950 border border-slate-850 p-2 rounded-lg text-[9px] text-slate-350 space-y-1">
+                          <p className="text-center font-bold text-white uppercase tracking-wider text-[8px] text-blue-400">Bank Alfalah Corporate Transfer</p>
+                          <p className="flex justify-between"><span>Title:</span> <strong className="text-white">{ALFALAH_TITLE}</strong></p>
+                          <p className="flex justify-between"><span>Account #:</span> <strong className="text-white font-mono">{ALFALAH_ACCOUNT}</strong></p>
+                          <p className="text-[8px] flex justify-between"><span>IBAN:</span> <span className="text-white font-mono text-[7px] truncate">{ALFALAH_IBAN}</span></p>
+                          <p className="flex justify-between text-[8px]"><span>Swift:</span> <strong className="text-white font-mono">{ALFALAH_SWIFT}</strong></p>
+                        </div>
+                      )}
 
                       <div className="space-y-1">
                         <input
                           type="text"
                           required
-                          placeholder="Your Transaction ID (JC8654411_PK)"
+                          placeholder="Your Transaction ID/Reference Code"
                           value={transactionId}
                           onChange={(e) => setTransactionId(e.target.value)}
                           className="w-full bg-slate-950 border border-slate-850 p-2 text-xs rounded text-white"
                         />
                       </div>
 
-                      <div onClick={simulateScreenshotUpload} className="p-3 border border-dashed border-slate-800 rounded-lg text-center cursor-pointer bg-slate-950 hover:bg-slate-900">
+                      <div onClick={simulateScreenshotUpload} className="p-2 border border-dashed border-slate-800 rounded-lg text-center cursor-pointer bg-slate-950 hover:bg-slate-900">
                         <Upload className="w-4 h-4 mx-auto text-slate-500" />
                         <span className="text-[8px] text-slate-400 block mt-1">{uploadedScreenshot ? uploadedScreenshot : "Generate MOCK Screenshot"}</span>
                       </div>
 
-                      <button type="submit" className="w-full bg-emerald-500 text-slate-950 font-black py-2 rounded-lg text-xs mt-2">
+                      <button type="submit" className="w-full bg-emerald-500 text-slate-950 font-black py-2 rounded-lg text-xs mt-1">
                         Upload Verification Proof
                       </button>
                     </form>
                   )}
+
 
                   {/* SCREEN 9 / APP ENTRY: COMPLETED LOGGED-IN SUITE */}
                   {currentScreen === "logged_in_app" && (
@@ -1014,6 +1071,15 @@ export default function App() {
                     </button>
 
                     <button
+                      onClick={() => setActiveTab("tax")}
+                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
+                        activeTab === "tax" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
+                      }`}
+                    >
+                      <Shield className="w-4 h-4 text-emerald-400" /> FBR & PRA Tax Center
+                    </button>
+
+                    <button
                       onClick={() => setActiveTab("marketing")}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2.5 cursor-pointer ${
                         activeTab === "marketing" ? "bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/10" : "text-slate-400 hover:bg-slate-900 hover:text-slate-200"
@@ -1080,56 +1146,97 @@ export default function App() {
                 
                 {/* DYNAMIC MEMBERSHIP GATE */}
                 {subscriptionStatus !== "Approved" && (activeTab === "projects" || activeTab === "reports" || activeTab === "aicfo") ? (
-                  <div className="bg-slate-950 border border-slate-800 p-8 rounded-[32px] text-center max-w-md mx-auto my-12 space-y-5 animate-fade-in shadow-xl">
+                  <div className="bg-slate-950 border border-slate-800 p-8 rounded-[32px] text-center max-w-xl mx-auto my-12 space-y-6 animate-fade-in shadow-xl">
                     <Lock className="w-12 h-12 text-amber-500 mx-auto animate-bounce" />
                     <div className="space-y-2">
-                      <h3 className="text-lg font-black text-white">Full-Suite Module Restricted</h3>
-                      <p className="text-xs text-slate-450 leading-relaxed">
-                        To continue managing active construction projects, downloading financial P&L spreadsheets, or consulting the live AI CFO, subscribe to Premium Workspace.
+                      <h3 className="text-xl font-black text-white">Workspace Module Restricted</h3>
+                      <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+                        To continue managing active real estate projects, registering units, or accessing live analytical reports, activate your **TameerOS™ AI** enterprise license.
                       </p>
                     </div>
 
-                    <div className="bg-slate-900 p-4 rounded-2xl space-y-1.5 text-xs text-left border border-slate-800 font-sans">
-                      <p>✨ Flat Rate: <strong>Rs. 10,000 / month</strong></p>
-                      <p>🚀 Unlock unlimited calculation exports & BOQs</p>
-                      <p>🏦 Verification channel: JazzCash (+92 322 8654411)</p>
+                    {/* Interactive Plan Selector Tabs */}
+                    <div className="grid grid-cols-2 gap-3 max-w-md mx-auto p-1 bg-slate-900 rounded-2xl border border-slate-800">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPlan("Premium")}
+                        className={`py-2 text-[11px] font-black rounded-xl transition-all cursor-pointer ${selectedPlan === "Premium" ? "bg-emerald-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"}`}
+                      >
+                        Premium Monthly (Rs. 100,000)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPlan("Enterprise")}
+                        className={`py-2 text-[11px] font-black rounded-xl transition-all cursor-pointer ${selectedPlan === "Enterprise" ? "bg-amber-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"}`}
+                      >
+                        Enterprise Annual (Rs. 1,000,000)
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left max-w-lg mx-auto">
+                      {/* Gateway 1: JazzCash */}
+                      <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-2 relative">
+                        <div className="flex justify-between items-center">
+                          <span className="text-[10px] font-bold text-amber-500 tracking-wider">OPTION 1</span>
+                          <span className="bg-amber-500/10 text-amber-500 text-[8px] font-extrabold px-1.5 py-0.5 rounded">JAZZCASH</span>
+                        </div>
+                        <p className="text-xs font-bold text-white">Transfer exactly Rs. {selectedPlan === "Premium" ? "100,000" : "1,000,000"} to:</p>
+                        <div className="space-y-1 font-mono text-[11px] text-slate-300">
+                          <p className="text-center font-bold text-emerald-400 text-sm bg-slate-950 py-1.5 rounded border border-slate-800">{JAZZCASH_MOBILE}</p>
+                          <p className="text-[9px] text-slate-500 text-center font-sans">Simulate payment verification instantly.</p>
+                        </div>
+                      </div>
+
+                      {/* Gateway 2: Bank Alfalah */}
+                      <div className="bg-slate-900 border border-slate-800 p-4 rounded-2xl space-y-2 relative">
+                        <div className="flex justify-between items-center">
+                          <span className="text-[10px] font-bold text-blue-400 tracking-wider">OPTION 2</span>
+                          <span className="bg-blue-500/10 text-blue-400 text-[8px] font-extrabold px-1.5 py-0.5 rounded">BANK TRANSFER</span>
+                        </div>
+                        <p className="text-xs font-bold text-white">Bank Alfalah Transfer:</p>
+                        <div className="space-y-1 text-[10px] text-slate-300">
+                          <p className="flex justify-between"><span>Title:</span> <strong className="text-white">{ALFALAH_TITLE}</strong></p>
+                          <p className="flex justify-between"><span>Account #:</span> <strong className="text-white font-mono">{ALFALAH_ACCOUNT}</strong></p>
+                          <p className="flex justify-between"><span>IBAN:</span> <span className="text-white font-mono text-[9px] truncate max-w-[120px]">{ALFALAH_IBAN}</span></p>
+                          <p className="flex justify-between"><span>Swift Code:</span> <strong className="text-white font-mono">{ALFALAH_SWIFT}</strong></p>
+                        </div>
+                      </div>
                     </div>
 
                     {subscriptionStatus === "Pending" ? (
-                      <div className="bg-amber-500/10 border border-amber-500/20 text-amber-400 p-3 rounded-xl text-xs font-semibold">
-                        🟡 Receipt proof is currently under review by back-office!
+                      <div className="bg-amber-500/10 border border-amber-500/20 text-amber-400 p-3 rounded-xl text-xs font-semibold max-w-md mx-auto">
+                        🟡 Transaction proof is currently under review by back-office billing admins.
                       </div>
                     ) : (
-                      <div className="space-y-3.5 pt-2">
-                        <div className="p-4 bg-slate-900 rounded-2xl border border-slate-800 space-y-3 font-sans">
-                          <label className="text-[10px] uppercase font-bold text-slate-400 block tracking-widest text-center">Fast JazzCash Direct Deposit</label>
-                          <p className="text-xs text-center text-white">Transfer exactly Rs. 10,000 to JazzCash mobile: <strong className="text-emerald-400 text-sm block mt-0.5">+92 322 8654411</strong></p>
-                          
+                      <div className="space-y-3.5 pt-2 max-w-md mx-auto">
+                        <div className="bg-slate-900 p-4 rounded-2xl border border-slate-850 space-y-3 font-sans">
+                          <label className="text-[10px] uppercase font-bold text-slate-400 block tracking-widest text-center">Reference Validation Profile</label>
                           <input
                             type="text"
-                            placeholder="Enter Transaction ID after paying"
+                            placeholder="Enter Transaction ID / Reference Serial after paying"
                             value={transactionId}
                             onChange={(e) => setTransactionId(e.target.value)}
-                            className="w-full bg-slate-950 border border-slate-800 px-3 py-2 text-xs text-white rounded-lg focus:outline-none"
+                            className="w-full bg-slate-950 border border-slate-800 px-3 py-2 text-xs text-center text-white rounded-lg focus:outline-none placeholder-slate-600 focus:border-emerald-500"
                           />
                           <button
                             onClick={handleVerificationSubmit}
-                            className="bg-emerald-500 hover:bg-emerald-450 text-slate-950 text-xs font-bold py-2 px-4 rounded-xl w-full cursor-pointer mt-1"
+                            className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold py-2 px-4 rounded-xl w-full cursor-pointer transition-colors"
                           >
-                            Submit Proof of Payment
+                            Submit Deposit Receipt Proof
                           </button>
                         </div>
                         
                         <button
                           onClick={handleBypassOnboarding}
-                          className="text-xs text-slate-500 hover:text-white block mx-auto underline mt-2"
+                          className="text-xs text-slate-500 hover:text-white block mx-auto underline mt-2 transition-colors"
                         >
-                          Bypass and Simulate Instant Approval (PRO)
+                          Bypass and Simulate Instant Approval (Admin PRO)
                         </button>
                       </div>
                     )}
                   </div>
                 ) : (
+
                   <>
                     
                     {/* TAB SECTION 1: DASHBOARD OVERVIEW */}
@@ -1191,6 +1298,15 @@ export default function App() {
                         investors={investorsList}
                         revenueHeads={revenueHeads}
                         campaigns={campaigns}
+                      />
+                    )}
+
+                    {activeTab === "tax" && (
+                      <TaxCenter
+                        projects={projectsList}
+                        sales={salesList}
+                        onAddActivityLog={handleAddNewActivityLog}
+                        currentUserEmail={currentUser?.email || "admin@tameeros.ai"}
                       />
                     )}
  
