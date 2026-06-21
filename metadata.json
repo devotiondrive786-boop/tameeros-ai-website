@@ -1,0 +1,6 @@
+{
+  "name": "TameerOS AI",
+  "description": "TameerOS AI – Smart Construction Intelligence Platform. Generate BOQs, construction estimates, profit reports, and AI-powered construction intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
