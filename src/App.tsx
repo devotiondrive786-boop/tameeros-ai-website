@@ -704,7 +704,7 @@ export default function App() {
                 {/* Simulated Screen Inner Container */}
                 <div className="flex-1 bg-slate-900 p-4 pt-8 flex flex-col justify-between overflow-y-auto">
                   <div className="w-full flex items-center justify-between border-b border-slate-800 pb-2 mb-2 font-mono text-[9px] text-slate-500">
-                    <span>TameerOS™ AI</span>
+                    <span>{branding.companyName}</span>
                     <span>12:00 PM • 3G</span>
                   </div>
 
@@ -712,9 +712,18 @@ export default function App() {
                   {currentScreen === "welcome" && (
                     <div className="flex-1 flex flex-col justify-between py-4 text-center">
                       <div className="space-y-4 pt-6 flex flex-col items-center">
-                        <Logo size={48} className="mb-2" />
+                        <Logo 
+                          size={48} 
+                          className="mb-2"
+                          color1={branding.logoColor1}
+                          color2={branding.logoColor2}
+                          color3={branding.logoColor3}
+                          color4={branding.logoColor4}
+                          color5={branding.logoColor5}
+                          color6={branding.logoColor6}
+                        />
                         <span className="text-emerald-400 text-[10px] uppercase font-bold tracking-wider">AI cfo management</span>
-                        <h2 className="text-xl font-black text-white tracking-wide">Turn Losses Into Profits</h2>
+                        <h2 className="text-xl font-black text-white tracking-wide">{branding.tagline}</h2>
                         <p className="text-xs text-slate-400 text-center">
                           Automatic Profit First allocations, custom Pakistani cement/steel estimation rates, and smart BOQ construction intelligence.
                         </p>
@@ -1574,8 +1583,16 @@ export default function App() {
       {/* FOOTER BAR */}
       <footer className="bg-slate-950 border-t border-slate-850/80 py-4 px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] text-slate-500 font-mono mt-auto shrink-0">
         <div className="flex items-center gap-1.5">
-          <Logo size={16} />
-          <span>TameerOS™ AI Pro • Secure Workspace</span>
+          <Logo 
+            size={16} 
+            color1={branding.logoColor1}
+            color2={branding.logoColor2}
+            color3={branding.logoColor3}
+            color4={branding.logoColor4}
+            color5={branding.logoColor5}
+            color6={branding.logoColor6}
+          />
+          <span>{branding.companyName} Pro • Secure Workspace</span>
         </div>
         <span>Pakistan&apos;s Smart Construction Intelligence Platform © 2026. Certified ISO-PROFIT Compliance.</span>
       </footer>
