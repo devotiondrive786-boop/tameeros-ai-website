@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131820"/>
+      <stop offset="100%" stop-color="#1E2633"/>
+    </linearGradient>
+    <linearGradient id="o" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4b251"/>
+      <stop offset="100%" stop-color="#cb8118"/>
+    </linearGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e26c54"/>
+      <stop offset="100%" stop-color="#b13720"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c99ba"/>
+      <stop offset="100%" stop-color="#435973"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <path d="M0 120H1200M0 510H1200M120 0V630M1080 0V630" stroke="#F2EFE9" stroke-opacity="0.08"/>
+  <g transform="translate(120,165) scale(1.2)">
+    <rect x="13" y="13" width="34" height="34" rx="10" fill="url(#o)"/>
+    <rect x="53" y="13" width="34" height="34" rx="10" fill="url(#o)"/>
+    <rect x="13" y="53" width="34" height="34" rx="10" fill="url(#r)"/>
+    <rect x="53" y="53" width="34" height="34" rx="10" fill="url(#b)"/>
+  </g>
+  <text x="120" y="345" fill="#F2EFE9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-0.03em">TameerOS™ AI Pro</text>
+  <text x="120" y="405" fill="#E87250" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" font-weight="500" letter-spacing="-0.01em">Plan Better, Build Smarter, Profit More</text>
+  <text x="120" y="465" fill="#A8B2C0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400">Smart Construction Intelligence · Automated Profit First Allocation · FBR &amp; PRA Compliance</text>
+</svg>

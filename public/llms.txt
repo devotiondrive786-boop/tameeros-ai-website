@@ -1,0 +1,28 @@
+# TameerOS™ AI Pro
+
+> Smart Construction Intelligence & Automated Profit First Financial Management Platform for Real Estate Developers in Pakistan.
+
+## Summary
+TameerOS™ AI Pro helps real estate developers, builders, and civil contractors plan better, build smarter, and protect project profitability. Built around the Profit First allocation framework (Revenue -> Allocate -> Control -> Profit), TameerOS automates corporate ledger splits across Tax & FBR Levies, Marketing & Growth, Agents & Commissions, Equity Profit Lock, Wages & Site Labor, and Materials & Land Recovery.
+
+## Key Capabilities
+- **Auto Profit First Allocator**: Automatic revenue distribution across 6 locked corporate ledger heads upon every property booking or installment.
+- **AI CFO Advisor & Leak Scanner**: Financial discipline auditing, cost overrun detection, and cash runway recommendations in PKR.
+- **BOQ & Pakistan Material/Labor Rate Intelligence**: Live tracking for Grade-60 steel rebars, OPC cement, coarse sand, Margalla crush, kiln clay bricks, and skilled construction labor.
+- **FBR & Provincial Tax Compliance Center**: Built-in rules for FBR, PRA, SRB, KPRA, BRA, and ICT across Filer and Non-Filer categories.
+- **Project, Unit & Investor Management**: Commercial shops, offices, apartments, residential plots, CRM leads, and investor dividend payout ledgers.
+
+## Key Pages
+- `/` — Three-stage overview of TameerOS™ AI Pro
+- `/services` — Complete platform capabilities and modules
+- `/projects` — Reference commercial and residential developments managed in TameerOS
+- `/insights` — Proptech and construction finance articles
+- `/faqs` — Direct answers on Profit First allocation, BOQ tracking, and FBR compliance
+- `/about` — Company mission and leadership
+- `/contact` — Live demo requests, WhatsApp consultation, and direct inquiries
+- `/app` — Interactive TameerOS™ AI Pro SaaS Workspace
+
+## Contact
+- Email: dilnawaz@tameeros.pk
+- WhatsApp / Mobile: +92 322 8654411
+- Market: Pakistan (Lahore, Islamabad, Karachi, Faisalabad)

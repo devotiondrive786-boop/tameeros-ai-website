@@ -1,16 +1,301 @@
 import express from "express";
 import path from "path";
+import fs from "fs";
+import crypto from "crypto";
+import { execFile } from "child_process";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
+import { defaultSiteContent } from "./src/site/cmsData";
 
 dotenv.config();
 
+// --- Persistent CMS Store & Secure Auth ---
+const DATA_DIR = path.join(process.cwd(), "data");
+const STORE_PATH = path.join(DATA_DIR, "cms-store.json");
+const UPLOADS_DIR = path.join(process.cwd(), "public", "uploads");
+
+function hashPassword(plain: string, salt?: string) {
+  const s = salt || crypto.randomBytes(16).toString("hex");
+  const derived = crypto.scryptSync(plain, s, 64).toString("hex");
+  return `${s}:${derived}`;
+}
+
+function verifyPassword(plain: string, stored: string) {
+  const [salt, key] = stored.split(":");
+  if (!salt || !key) return false;
+  const derived = crypto.scryptSync(plain, salt, 64);
+  const keyBuf = Buffer.from(key, "hex");
+  if (derived.length !== keyBuf.length) return false;
+  return crypto.timingSafeEqual(derived, keyBuf);
+}
+
+interface CmsStore {
+  published: any;
+  draft: any;
+  revisions: { id: string; timestamp: string; author: string; note: string; snapshot: any }[];
+  leads: any[];
+  activity: { id: string; timestamp: string; user: string; action: string }[];
+  users: { email: string; role: "Admin" | "Editor"; passwordHash: string }[];
+}
+
+function loadStore(): CmsStore {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+  if (fs.existsSync(STORE_PATH)) {
+    try {
+      return JSON.parse(fs.readFileSync(STORE_PATH, "utf8"));
+    } catch {}
+  }
+  const initial: CmsStore = {
+    published: defaultSiteContent,
+    draft: defaultSiteContent,
+    revisions: [],
+    leads: [],
+    activity: [
+      {
+        id: `act_${Date.now()}`,
+        timestamp: new Date().toISOString(),
+        user: "System",
+        action: "Initialized TameerOS 2026 CMS store with default published content.",
+      },
+    ],
+    users: [
+      {
+        email: "dilnawaz@tameeros.pk",
+        role: "Admin",
+        passwordHash: hashPassword(process.env.ADMIN_INITIAL_PASSWORD || "TameerOS@2026"),
+      },
+      {
+        email: "editor@tameeros.pk",
+        role: "Editor",
+        passwordHash: hashPassword("Editor@2026"),
+      },
+    ],
+  };
+  fs.writeFileSync(STORE_PATH, JSON.stringify(initial, null, 2));
+  return initial;
+}
+
+function saveStore(store: CmsStore) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2));
+}
+
+const sessions = new Map<string, { email: string; role: string; expiresAt: number }>();
+const loginAttempts = new Map<string, { count: number; lockedUntil: number }>();
+
+function sanitizeText(v: unknown, maxLen = 1000): string {
+  return String(v ?? "")
+    .replace(/[<>]/g, "")
+    .trim()
+    .slice(0, maxLen);
+}
+
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
+  let store = loadStore();
 
-  app.use(express.json());
+  // Security headers
+  app.use((req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "SAMEORIGIN");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    next();
+  });
+
+  app.use(express.json({ limit: "6mb" }));
+  app.use("/uploads", express.static(UPLOADS_DIR));
+
+  // Public CMS Content
+  app.get("/api/content", (_req, res) => {
+    res.json(store.published);
+  });
+
+  // Public Lead Submission
+  app.post("/api/leads", (req, res) => {
+    const name = sanitizeText(req.body?.name, 120);
+    const phone = sanitizeText(req.body?.phone, 60);
+    const email = sanitizeText(req.body?.email, 160);
+    const interest = sanitizeText(req.body?.interest, 120);
+    const message = sanitizeText(req.body?.message, 1500);
+    const sourcePage = sanitizeText(req.body?.sourcePage || "Website", 80);
+
+    if (!name || !phone) {
+      return res.status(400).json({ error: "Name and phone/WhatsApp are required." });
+    }
+    const lead = {
+      id: `lead_${Date.now()}`,
+      name,
+      phone,
+      email,
+      interest,
+      message,
+      sourcePage,
+      createdAt: new Date().toISOString(),
+      status: "New",
+    };
+    store.leads.unshift(lead);
+    store.activity.unshift({
+      id: `act_${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      user: "Public Form",
+      action: `New lead submitted by ${name} (${interest}) from ${sourcePage}.`,
+    });
+    saveStore(store);
+    res.status(201).json({ ok: true, id: lead.id });
+  });
+
+  // Dynamic XML Sitemap
+  app.get("/sitemap.xml", (req, res) => {
+    const base = `${req.protocol}://${req.get("host")}`;
+    const urls = ["/", "/about", "/services", "/projects", "/insights", "/faqs", "/contact", "/privacy", "/terms"];
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+      .map((u) => `  <url><loc>${base}${u}</loc><changefreq>weekly</changefreq></url>`)
+      .join("\n")}\n</urlset>`;
+    res.type("application/xml").send(xml);
+  });
+
+  // Admin Login with Rate Limiting & Salted Scrypt Hash
+  app.post("/api/admin/login", (req, res) => {
+    const ip = req.ip || "local";
+    const now = Date.now();
+    const rec = loginAttempts.get(ip);
+    if (rec && rec.lockedUntil > now) {
+      return res.status(429).json({ error: "Too many failed attempts. Please wait 5 minutes." });
+    }
+    const email = sanitizeText(req.body?.email, 160).toLowerCase();
+    const password = String(req.body?.password || "");
+    const user = store.users.find((u) => u.email.toLowerCase() === email);
+    if (!user || !verifyPassword(password, user.passwordHash)) {
+      const count = (rec?.count || 0) + 1;
+      loginAttempts.set(ip, {
+        count,
+        lockedUntil: count >= 5 ? now + 5 * 60 * 1000 : 0,
+      });
+      return res.status(401).json({ error: "Invalid email or password." });
+    }
+    loginAttempts.delete(ip);
+    const token = crypto.randomBytes(32).toString("hex");
+    sessions.set(token, { email: user.email, role: user.role, expiresAt: now + 12 * 60 * 60 * 1000 });
+    store.activity.unshift({
+      id: `act_${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      user: user.email,
+      action: `Signed in to Admin CMS (${user.role}).`,
+    });
+    saveStore(store);
+    res.json({ token, role: user.role, email: user.email });
+  });
+
+  // Admin Auth Middleware + CSRF header check
+  const requireAdmin: express.RequestHandler = (req, res, next) => {
+    if (req.headers["x-csrf-check"] !== "1") {
+      return res.status(403).json({ error: "Missing CSRF header." });
+    }
+    const auth = req.headers.authorization || "";
+    const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+    const sess = sessions.get(token);
+    if (!sess || sess.expiresAt < Date.now()) {
+      return res.status(401).json({ error: "Session expired. Please log in again." });
+    }
+    (req as any).adminUser = sess;
+    next();
+  };
+
+  app.get("/api/admin/state", requireAdmin, (_req, res) => {
+    res.json({
+      published: store.published,
+      draft: store.draft,
+      leads: store.leads,
+      revisions: store.revisions.map(({ id, timestamp, author, note }) => ({ id, timestamp, author, note })),
+      activity: store.activity.slice(0, 50),
+    });
+  });
+
+  app.put("/api/admin/content", requireAdmin, (req, res) => {
+    const user = (req as any).adminUser;
+    const nextContent = req.body?.content;
+    const publish = Boolean(req.body?.publish);
+    const note = sanitizeText(req.body?.note || (publish ? "Published update" : "Saved draft"), 160);
+    if (!nextContent || typeof nextContent !== "object") {
+      return res.status(400).json({ error: "Invalid content payload." });
+    }
+    store.draft = nextContent;
+    if (publish) {
+      store.revisions.unshift({
+        id: `rev_${Date.now()}`,
+        timestamp: new Date().toISOString(),
+        author: user.email,
+        note,
+        snapshot: JSON.parse(JSON.stringify(store.published)),
+      });
+      store.revisions = store.revisions.slice(0, 20);
+      store.published = nextContent;
+    }
+    store.activity.unshift({
+      id: `act_${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      user: user.email,
+      action: publish ? `Published live changes: ${note}` : `Saved draft: ${note}`,
+    });
+    saveStore(store);
+    res.json({
+      ok: true,
+      revisions: store.revisions.map(({ id, timestamp, author, note: n }) => ({ id, timestamp, author, note: n })),
+      activity: store.activity.slice(0, 50),
+    });
+  });
+
+  app.post("/api/admin/revisions/:id/restore", requireAdmin, (req, res) => {
+    const user = (req as any).adminUser;
+    const rev = store.revisions.find((r) => r.id === req.params.id);
+    if (!rev) return res.status(404).json({ error: "Revision not found." });
+    store.published = rev.snapshot;
+    store.draft = rev.snapshot;
+    store.activity.unshift({
+      id: `act_${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      user: user.email,
+      action: `Restored revision ${rev.id} (${rev.note}).`,
+    });
+    saveStore(store);
+    res.json({ ok: true, published: store.published, activity: store.activity.slice(0, 50) });
+  });
+
+  app.post("/api/admin/upload", requireAdmin, (req, res) => {
+    const user = (req as any).adminUser;
+    const dataUrl = String(req.body?.dataUrl || "");
+    const match = dataUrl.match(/^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/);
+    if (!match) {
+      return res.status(400).json({ error: "Only PNG, JPEG, or WebP images are allowed." });
+    }
+    const ext = match[1] === "jpeg" ? "jpg" : match[1];
+    const buf = Buffer.from(match[2], "base64");
+    if (buf.length > 4 * 1024 * 1024) {
+      return res.status(400).json({ error: "Image exceeds 4MB limit." });
+    }
+    const fname = `img-${Date.now()}.${ext}`;
+    fs.writeFileSync(path.join(UPLOADS_DIR, fname), buf);
+    store.activity.unshift({
+      id: `act_${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      user: user.email,
+      action: `Uploaded media file ${fname}.`,
+    });
+    saveStore(store);
+    res.json({ ok: true, url: `/uploads/${fname}` });
+  });
+
+  app.post("/api/admin/regenerate-favicons", requireAdmin, (req, res) => {
+    const scriptPath = path.join(process.cwd(), "scripts", "generate-favicons.mjs");
+    execFile(process.execPath, [scriptPath], (err) => {
+      if (err) return res.status(500).json({ error: "Failed to regenerate favicons." });
+      res.json({ ok: true });
+    });
+  });
 
   // API Route: AI CFO Chat
   app.post("/api/chat", async (req, res) => {
