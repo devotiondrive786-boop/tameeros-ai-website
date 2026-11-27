@@ -3,21 +3,24 @@ import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 import { GoogleGenAI } from "@google/genai";
-import { defaultSiteContent } from "../src/site/cmsData";
+
+const defaultSiteContent = JSON.parse(
+  fs.readFileSync(new URL("./default-content.json", import.meta.url), "utf8")
+);
 
 const app = express();
 app.use(express.json({ limit: "6mb" }));
 
 const STORE_PATH = path.join("/tmp", "tameeros-cms-store.json");
 
-function hashPassword(plain: string, salt?: string) {
+function hashPassword(plain, salt) {
   const s = salt || crypto.randomBytes(16).toString("hex");
   const derived = crypto.scryptSync(plain, s, 64).toString("hex");
   return `${s}:${derived}`;
 }
 
-function verifyPassword(plain: string, stored: string) {
-  const [salt, key] = stored.split(":");
+function verifyPassword(plain, stored) {
+  const [salt, key] = String(stored || "").split(":");
   if (!salt || !key) return false;
   const derived = crypto.scryptSync(plain, salt, 64);
   const keyBuf = Buffer.from(key, "hex");
@@ -25,7 +28,7 @@ function verifyPassword(plain: string, stored: string) {
   return crypto.timingSafeEqual(derived, keyBuf);
 }
 
-function sanitizeText(v: unknown, maxLen = 1000): string {
+function sanitizeText(v, maxLen = 1000) {
   return String(v ?? "").replace(/[<>]/g, "").trim().slice(0, maxLen);
 }
 
@@ -38,8 +41,8 @@ function loadStore() {
   const initial = {
     published: defaultSiteContent,
     draft: defaultSiteContent,
-    revisions: [] as any[],
-    leads: [] as any[],
+    revisions: [],
+    leads: [],
     activity: [
       {
         id: `act_${Date.now()}`,
@@ -67,14 +70,14 @@ function loadStore() {
   return initial;
 }
 
-function saveStore(store: any) {
+function saveStore(store) {
   try {
     fs.writeFileSync(STORE_PATH, JSON.stringify(store));
   } catch {}
 }
 
-const sessions = new Map<string, { email: string; role: string; expiresAt: number }>();
-const loginAttempts = new Map<string, { count: number; lockedUntil: number }>();
+const sessions = new Map();
+const loginAttempts = new Map();
 
 app.get("/api/content", (_req, res) => {
   const store = loadStore();
@@ -115,17 +118,6 @@ app.post("/api/leads", (req, res) => {
   res.status(201).json({ ok: true, id: lead.id });
 });
 
-app.get("/sitemap.xml", (req, res) => {
-  const host = req.headers["x-forwarded-host"] || req.get("host") || "tameeros-ai.vercel.app";
-  const proto = req.headers["x-forwarded-proto"] || "https";
-  const base = `${proto}://${host}`;
-  const urls = ["/", "/about", "/services", "/projects", "/insights", "/faqs", "/contact", "/privacy", "/terms"];
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${base}${u}</loc><changefreq>weekly</changefreq></url>`)
-    .join("\n")}\n</urlset>`;
-  res.type("application/xml").send(xml);
-});
-
 app.post("/api/admin/login", (req, res) => {
   const store = loadStore();
   const ip = String(req.headers["x-forwarded-for"] || req.ip || "remote");
@@ -136,7 +128,7 @@ app.post("/api/admin/login", (req, res) => {
   }
   const email = sanitizeText(req.body?.email, 160).toLowerCase();
   const password = String(req.body?.password || "");
-  const user = store.users.find((u: any) => u.email.toLowerCase() === email);
+  const user = store.users.find((u) => u.email.toLowerCase() === email);
   if (!user || !verifyPassword(password, user.passwordHash)) {
     const count = (rec?.count || 0) + 1;
     loginAttempts.set(ip, { count, lockedUntil: count >= 5 ? now + 5 * 60 * 1000 : 0 });
@@ -148,7 +140,7 @@ app.post("/api/admin/login", (req, res) => {
   res.json({ token, role: user.role, email: user.email });
 });
 
-const requireAdmin: express.RequestHandler = (req, res, next) => {
+function requireAdmin(req, res, next) {
   if (req.headers["x-csrf-check"] !== "1") {
     return res.status(403).json({ error: "Missing CSRF header." });
   }
@@ -158,9 +150,9 @@ const requireAdmin: express.RequestHandler = (req, res, next) => {
   if (!sess || sess.expiresAt < Date.now()) {
     return res.status(401).json({ error: "Session expired. Please log in again." });
   }
-  (req as any).adminUser = sess;
+  req.adminUser = sess;
   next();
-};
+}
 
 app.get("/api/admin/state", requireAdmin, (_req, res) => {
   const store = loadStore();
@@ -168,14 +160,14 @@ app.get("/api/admin/state", requireAdmin, (_req, res) => {
     published: store.published,
     draft: store.draft,
     leads: store.leads,
-    revisions: store.revisions.map(({ id, timestamp, author, note }: any) => ({ id, timestamp, author, note })),
+    revisions: store.revisions.map(({ id, timestamp, author, note }) => ({ id, timestamp, author, note })),
     activity: store.activity.slice(0, 50),
   });
 });
 
 app.put("/api/admin/content", requireAdmin, (req, res) => {
   const store = loadStore();
-  const user = (req as any).adminUser;
+  const user = req.adminUser;
   const nextContent = req.body?.content;
   const publish = Boolean(req.body?.publish);
   const note = sanitizeText(req.body?.note || (publish ? "Published update" : "Saved draft"), 160);
@@ -203,15 +195,15 @@ app.put("/api/admin/content", requireAdmin, (req, res) => {
   saveStore(store);
   res.json({
     ok: true,
-    revisions: store.revisions.map(({ id, timestamp, author, note: n }: any) => ({ id, timestamp, author, note: n })),
+    revisions: store.revisions.map(({ id, timestamp, author, note: n }) => ({ id, timestamp, author, note: n })),
     activity: store.activity.slice(0, 50),
   });
 });
 
 app.post("/api/admin/revisions/:id/restore", requireAdmin, (req, res) => {
   const store = loadStore();
-  const user = (req as any).adminUser;
-  const rev = store.revisions.find((r: any) => r.id === req.params.id);
+  const user = req.adminUser;
+  const rev = store.revisions.find((r) => r.id === req.params.id);
   if (!rev) return res.status(404).json({ error: "Revision not found." });
   store.published = rev.snapshot;
   store.draft = rev.snapshot;
@@ -237,7 +229,6 @@ app.post("/api/admin/regenerate-favicons", requireAdmin, (_req, res) => {
   res.json({ ok: true });
 });
 
-// AI CFO Chat Endpoint (Gemini + Demo Fallback)
 app.post("/api/chat", async (req, res) => {
   const { messages, financials } = req.body || {};
   const apiKey = process.env.GEMINI_API_KEY;
@@ -251,7 +242,7 @@ app.post("/api/chat", async (req, res) => {
     const ai = new GoogleGenAI({ apiKey });
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
-      contents: (messages || []).map((m: any) => ({
+      contents: (messages || []).map((m) => ({
         role: m.role === "user" ? "user" : "model",
         parts: [{ text: m.content }],
       })),
