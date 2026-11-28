@@ -10,3 +10,4 @@ coverage/
 data/
 public/uploads/
 .vercel
+public/plugins/
