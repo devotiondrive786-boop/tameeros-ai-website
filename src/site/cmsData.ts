@@ -177,7 +177,7 @@ export const defaultSiteContent: SiteContent = {
     companyName: "TameerOS™ AI Pro",
     shortName: "TameerOS",
     tagline: "Plan Better, Build Smarter, Profit More",
-    accentHex: "#B53E1E",
+    accentHex: "#0E5A55",
     defaultTheme: "system",
     logoColors: {
       c1: "#f4b251",

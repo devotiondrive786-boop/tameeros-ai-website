@@ -558,10 +558,10 @@ export function ContactPage({ content, onNavigate, onSubmitLead }: InnerPageProp
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-3xl p-6 sm:p-10" style={{ backgroundColor: "var(--surface-raised)", border: "1px solid var(--border)" }}>
+        <div className={`lg:col-span-7 arch-frame p-6 sm:p-10 ${err ? "feedback-shake" : ""}`} style={{ backgroundColor: "var(--surface-raised)" }}>
           <h2 className="type-h2 mb-6">Send an Inquiry</h2>
           {done ? (
-            <div role="status" className="p-6 rounded-2xl space-y-3" style={{ backgroundColor: "color-mix(in srgb, var(--success) 12%, transparent)", border: "1px solid var(--success)" }}>
+            <div role="status" aria-live="polite" className="feedback-success-pop p-6 space-y-3" style={{ backgroundColor: "color-mix(in srgb, var(--success) 12%, transparent)", border: "1px solid var(--success)", borderRadius: "var(--radius-card)" }}>
               <p className="font-bold text-base" style={{ color: "var(--success)" }}>Message Received</p>
               <p className="text-sm">Thank you for contacting {content.brand.companyName}. Our team will follow up shortly.</p>
               <button type="button" onClick={() => setDone(false)} className="text-xs font-bold underline cursor-pointer" style={{ color: "var(--accent)" }}>

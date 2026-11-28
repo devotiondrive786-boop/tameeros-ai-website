@@ -263,27 +263,41 @@ export default function WebGLBrandLogo({
 
           const elapsed = (now - startTime) / 1000;
 
-          // Smooth 1.2s entrance assembly
+          // Principle 2 (Anticipation) + Principle 4 (Pose-to-Pose):
+          // Subtle -14deg counter-rotation wind-up in first 0.22s, then smooth ease-out into hero pose
+          const introT = Math.min(1, elapsed / 1.25);
+          let windUpY = 0;
+          if (introT < 0.2) {
+            const w = introT / 0.2;
+            windUpY = -0.24 * Math.sin(w * Math.PI * 0.5);
+          } else {
+            const settle = (introT - 0.2) / 0.8;
+            const easeOut = 1 - Math.pow(1 - settle, 3);
+            windUpY = -0.24 * (1 - easeOut);
+          }
+
+          // Smooth 1.15s entrance assembly
           meshes.forEach(({ mesh, targetPos, delay }) => {
-            const t = Math.max(0, Math.min(1, (elapsed - delay) / 1.1));
+            const t = Math.max(0, Math.min(1, (elapsed - delay) / 1.05));
             const ease = 1 - Math.pow(1 - t, 3);
             mesh.position.x = targetPos[0] * (1.18 - 0.18 * ease);
             mesh.position.y = targetPos[1] * (1.18 - 0.18 * ease);
-            mesh.position.z = -0.8 * (1 - ease);
-            mesh.scale.setScalar(0.82 + 0.18 * ease);
+            mesh.position.z = -0.75 * (1 - ease);
+            mesh.scale.setScalar(0.84 + 0.16 * ease);
           });
 
           // Smooth pointer lerp
-          pointer.x += (pointer.targetX - pointer.x) * 0.06;
-          pointer.y += (pointer.targetY - pointer.y) * 0.06;
+          pointer.x += (pointer.targetX - pointer.x) * 0.065;
+          pointer.y += (pointer.targetY - pointer.y) * 0.065;
 
           const speed = Math.max(0.1, Math.min(1.5, rotationSpeed));
           const tilt = Math.max(0, Math.min(1, tiltStrength));
 
-          // Gentle idle float + subtle mouse tilt
-          logoGroup.position.y = Math.sin(elapsed * 0.9 * speed) * 0.09;
-          logoGroup.rotation.y = Math.sin(elapsed * 0.45 * speed) * 0.22 + pointer.x * 0.32 * tilt;
-          logoGroup.rotation.x = Math.cos(elapsed * 0.35 * speed) * 0.08 - pointer.y * 0.24 * tilt;
+          // Principle 7 (Arcs): Curved Lissajous idle float + subtle mouse tilt
+          logoGroup.position.x = Math.sin(elapsed * 0.55 * speed) * 0.055;
+          logoGroup.position.y = Math.sin(elapsed * 1.1 * speed) * 0.085;
+          logoGroup.rotation.y = windUpY + Math.sin(elapsed * 0.45 * speed) * 0.2 + pointer.x * 0.34 * tilt;
+          logoGroup.rotation.x = Math.cos(elapsed * 0.38 * speed) * 0.08 - pointer.y * 0.24 * tilt;
 
           // Subtle scroll scale-down as visitor moves toward Stage 2
           const scrollRatio = Math.min(1, window.scrollY / Math.max(window.innerHeight, 600));
