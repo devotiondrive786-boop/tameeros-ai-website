@@ -20,7 +20,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import Logo from "../components/Logo";
-import { getContrastRatio, type SiteContent, type LeadSubmission, type MaterialPreset } from "./cmsData";
+import { getContrastRatio, type SiteContent, type LeadSubmission, type LogoAnimationPreset, type MotionPersonality } from "./cmsData";
 
 interface AdminCMSProps {
   content: SiteContent;
@@ -366,7 +366,7 @@ export default function AdminCMS({ content, onContentPublished, onNavigate }: Ad
     { id: "homepage", label: "Homepage Stages", icon: Layout },
     { id: "content", label: "Pages & FAQs", icon: FileText },
     { id: "media", label: "Media & Photos", icon: ImageIcon },
-    { id: "brand3d", label: "Theme, Logo & 3D", icon: Palette },
+    { id: "brand3d", label: "Theme, Logo & Effects", icon: Palette },
     { id: "contact", label: "Contact & WhatsApp", icon: Phone },
     { id: "leads", label: `Leads (${leads.length})`, icon: Users },
     { id: "revisions", label: "Revisions & Logs", icon: History },
@@ -665,39 +665,76 @@ export default function AdminCMS({ content, onContentPublished, onNavigate }: Ad
           </div>
         )}
 
-        {/* TAB 4: THEME, LOGO, FAVICON & 3D LOGO */}
+        {/* TAB 4: THEME, LOGO ANIMATION & PREMIUM EFFECTS (ZERO WEBGL) */}
         {tab === "brand3d" && (
           <div className="space-y-6 max-w-4xl">
             <div className="rounded-2xl p-6 space-y-4" style={{ backgroundColor: "var(--surface-raised)", border: "1px solid var(--border)" }}>
-              <h2 className="type-h3 flex items-center gap-2"><Box className="w-5 h-5" /> Front-Page 3D WebGL Logo Controls</h2>
+              <h2 className="type-h3 flex items-center gap-2"><Box className="w-5 h-5" /> Front-Page SVG Logo Animation &amp; Effects (No WebGL)</h2>
               <label className="inline-flex items-center gap-2 text-sm font-bold cursor-pointer">
-                <input type="checkbox" checked={draft.logo3d.enabled} onChange={(e) => setDraft({ ...draft, logo3d: { ...draft.logo3d, enabled: e.target.checked } })} />
-                Enable 3D WebGL Logo on Homepage Stage 1 (shows flat SVG when disabled)
+                <input
+                  type="checkbox"
+                  checked={draft.logoAnimation.enabled}
+                  onChange={(e) => setDraft({ ...draft, logoAnimation: { ...draft.logoAnimation, enabled: e.target.checked } })}
+                />
+                Enable Front-Page SVG Logo Entrance Animation (shows static logo when disabled)
               </label>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div>
-                  <label className="block text-xs font-bold mb-1">Material Preset</label>
+                  <label className="block text-xs font-bold mb-1">Logo Entrance Preset</label>
                   <select
-                    value={draft.logo3d.material}
-                    onChange={(e) => setDraft({ ...draft, logo3d: { ...draft.logo3d, material: e.target.value as MaterialPreset } })}
+                    value={draft.logoAnimation.preset}
+                    onChange={(e) => setDraft({ ...draft, logoAnimation: { ...draft.logoAnimation, preset: e.target.value as LogoAnimationPreset } })}
                     className="w-full px-3 py-2.5 rounded-xl text-sm"
                     style={{ backgroundColor: "var(--bg)", border: "1px solid var(--border)" }}
                   >
-                    <option value="metal">Brushed Architectural Metal</option>
-                    <option value="satin">Matte Ceramic Satin</option>
-                    <option value="glass">Frosted Luminous Glass</option>
-                    <option value="stone">Honed Limestone / Terracotta</option>
+                    <option value="assemble">Assemble (4-Block Follow-Through)</option>
+                    <option value="line-draw">Line Draw (SVG Stroke Reveal)</option>
+                    <option value="mask-reveal">Mask Reveal (Architectural Wipe)</option>
+                    <option value="letter-stagger">Block Stagger (Sequential Rise)</option>
+                    <option value="sheen">Light Sheen (Single Brass Pass)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold mb-1">Idle Motion Speed ({draft.logo3d.rotationSpeed.toFixed(2)})</label>
-                  <input type="range" min={0.1} max={1.5} step={0.05} value={draft.logo3d.rotationSpeed} onChange={(e) => setDraft({ ...draft, logo3d: { ...draft.logo3d, rotationSpeed: Number(e.target.value) } })} className="w-full" />
+                  <label className="block text-xs font-bold mb-1">Motion Personality Intensity</label>
+                  <select
+                    value={draft.logoAnimation.intensity}
+                    onChange={(e) => setDraft({ ...draft, logoAnimation: { ...draft.logoAnimation, intensity: e.target.value as MotionPersonality } })}
+                    className="w-full px-3 py-2.5 rounded-xl text-sm"
+                    style={{ backgroundColor: "var(--bg)", border: "1px solid var(--border)" }}
+                  >
+                    <option value="calm">Calm &amp; Refined (2–3% squash, 250–350ms)</option>
+                    <option value="balanced">Balanced &amp; Confident (3–6% squash, 200–300ms)</option>
+                    <option value="playful">Playful &amp; Energetic (6–12% squash, 150–250ms)</option>
+                  </select>
                 </div>
-                <div>
-                  <label className="block text-xs font-bold mb-1">Mouse Tilt Strength ({draft.logo3d.tiltStrength.toFixed(2)})</label>
-                  <input type="range" min={0} max={1} step={0.05} value={draft.logo3d.tiltStrength} onChange={(e) => setDraft({ ...draft, logo3d: { ...draft.logo3d, tiltStrength: Number(e.target.value) } })} className="w-full" />
-                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3" style={{ borderTop: "1px solid var(--border)" }}>
+                <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={draft.logoAnimation.effects.cardTilt}
+                    onChange={(e) => setDraft({ ...draft, logoAnimation: { ...draft.logoAnimation, effects: { ...draft.logoAnimation.effects, cardTilt: e.target.checked } } })}
+                  />
+                  CSS 3D Perspective Tilt
+                </label>
+                <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={draft.logoAnimation.effects.scrollProgress}
+                    onChange={(e) => setDraft({ ...draft, logoAnimation: { ...draft.logoAnimation, effects: { ...draft.logoAnimation.effects, scrollProgress: e.target.checked } } })}
+                  />
+                  Top Scroll Progress Bar
+                </label>
+                <label className="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={draft.logoAnimation.effects.photoZoom}
+                    onChange={(e) => setDraft({ ...draft, logoAnimation: { ...draft.logoAnimation, effects: { ...draft.logoAnimation.effects, photoZoom: e.target.checked } } })}
+                  />
+                  Hero Ken Burns Zoom
+                </label>
               </div>
             </div>
 

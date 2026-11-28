@@ -1,4 +1,5 @@
-export type MaterialPreset = "metal" | "satin" | "glass" | "stone";
+export type LogoAnimationPreset = "assemble" | "line-draw" | "mask-reveal" | "letter-stagger" | "sheen";
+export type MotionPersonality = "calm" | "balanced" | "playful";
 
 export interface MediaAsset {
   id: string;
@@ -88,11 +89,15 @@ export interface SiteContent {
     };
     customLogoMarkDataUrl?: string;
   };
-  logo3d: {
+  logoAnimation: {
     enabled: boolean;
-    material: MaterialPreset;
-    rotationSpeed: number; // 0.1 to 1.5
-    tiltStrength: number; // 0 to 1.0
+    preset: LogoAnimationPreset;
+    intensity: MotionPersonality;
+    effects: {
+      cardTilt: boolean;
+      scrollProgress: boolean;
+      photoZoom: boolean;
+    };
   };
   contact: {
     whatsappNumber: string; // International digits only, e.g. 923228654411
@@ -177,7 +182,7 @@ export const defaultSiteContent: SiteContent = {
     companyName: "TameerOS™ AI Pro",
     shortName: "TameerOS",
     tagline: "Plan Better, Build Smarter, Profit More",
-    accentHex: "#0E5A55",
+    accentHex: "#8C5A14",
     defaultTheme: "system",
     logoColors: {
       c1: "#f4b251",
@@ -188,11 +193,15 @@ export const defaultSiteContent: SiteContent = {
       c6: "#435973",
     },
   },
-  logo3d: {
+  logoAnimation: {
     enabled: true,
-    material: "metal",
-    rotationSpeed: 0.45,
-    tiltStrength: 0.45,
+    preset: "assemble",
+    intensity: "calm",
+    effects: {
+      cardTilt: true,
+      scrollProgress: true,
+      photoZoom: true,
+    },
   },
   contact: {
     whatsappNumber: "923228654411",

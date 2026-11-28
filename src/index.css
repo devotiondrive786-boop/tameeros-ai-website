@@ -7,9 +7,10 @@
 }
 
 /* ==========================================================================
-   TAMEEROS 2026 V4 DESIGN SYSTEM
-   DNA-TOS-V4-[A2 B1 C5 D4 E4 F4 G3 H4 I2 J2]
-   DEEP TEAL + ORGANIC EARTH · SWISS GRID · HELVETICA ONLY · 10 MOTION PRINCIPLES
+   TAMEEROS 2026 V5 DESIGN SYSTEM — ZERO WEBGL
+   DNA-TOS-V5-[A4 B4 C2 D2 E2 F1 G1 H1 I1 J5 K2 L2 M2 N4 O2]
+   MOODY DARK LUXE (OBSIDIAN + WARM BRASS + LIMESTONE) · HELVETICA ONLY
+   10 ANIMATION PRINCIPLES (CALM & REFINED) · 10 UX LAWS · SOLID DRAWING 3D
    ========================================================================== */
 
 :root {
@@ -22,66 +23,70 @@
     color-scheme: light;
   }
 
-  /* Typography — Helvetica ONLY */
   --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  /* 10-Principle Motion Tokens (Personality: Balanced & Confident) */
+  /* 10-Principle Motion Tokens (Personality: Calm & Refined — 250-350ms, 2-3% squash, 0-2% overshoot) */
   --dur-instant: 100ms;
-  --dur-fast: 170ms;
-  --dur-base: 260ms;
-  --dur-exit: 180ms; /* ~30% faster than entrance */
-  --dur-slow: 420ms;
-  --dur-cinematic: 980ms;
+  --dur-fast: 200ms;
+  --dur-base: 300ms;
+  --dur-exit: 210ms;
+  --dur-slow: 480ms;
+  --dur-cinematic: 1050ms;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1); /* 3% follow-through overshoot */
+  --ease-spring: cubic-bezier(0.28, 1.18, 0.56, 1); /* Subtle 1.5% refined settle */
 
-  /* Shape Personality: Mixed (Sharp 3px editorial cards + 999px pill buttons) */
-  --radius-card: 4px;
-  --radius-frame: 2px;
-  --radius-pill: 9999px;
+  /* Shape Personality (E2): Soft Architectural (10-14px) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-card: 12px;
+  --radius-frame: 10px;
+  --radius-pill: 10px;
 
-  /* Deep Teal + Organic Earth Palette (sRGB fallbacks + OKLCH) */
-  --accent-hex: #0E5A55;
-  --accent-hover-hex: #094541;
-  --accent-dark-hex: #3EC4B8;
-  --earth-ochre: #B86B14;
+  /* Color System (A4): Obsidian + Warm Brass + Limestone (WCAG 2.2 AA verified) */
+  --accent-hex: #8C5A14;       /* 5.5:1 vs #FAF8F4 */
+  --accent-hover-hex: #73480D;
+  --accent-dark-hex: #E2B055;  /* 9.6:1 vs #121318 */
 
-  --bg: light-dark(#F3EFE6, #0A1415);
-  --surface: light-dark(#EAE3D5, #111F21);
-  --surface-raised: light-dark(#FAF7F0, #17282B);
-  --surface-inverse: light-dark(#0B1B1C, #F3EFE6);
-  --border: light-dark(rgba(11, 27, 28, 0.14), rgba(243, 239, 230, 0.14));
-  --border-strong: light-dark(rgba(11, 27, 28, 0.28), rgba(243, 239, 230, 0.28));
-  --text-primary: light-dark(#0B1B1C, #F3EFE6);
-  --text-secondary: light-dark(#324647, #B2C4C4);
-  --text-muted: light-dark(#526667, #7E9696);
+  --bg: light-dark(#F5F2EC, #121318);
+  --surface: light-dark(#ECE7DD, #191B22);
+  --surface-raised: light-dark(#FAF8F4, #21242E);
+  --surface-inverse: light-dark(#121318, #F5F2EC);
+  --border: light-dark(rgba(18, 19, 24, 0.12), rgba(245, 242, 236, 0.12));
+  --border-strong: light-dark(rgba(18, 19, 24, 0.24), rgba(245, 242, 236, 0.24));
+  --text-primary: light-dark(#14151B, #F5F2EC);
+  --text-secondary: light-dark(#444650, #B8B9C2);
+  --text-muted: light-dark(#62646F, #8A8C98);
   --accent: light-dark(var(--accent-hex), var(--accent-dark-hex));
-  --accent-hover: light-dark(var(--accent-hover-hex), #5CD4C9);
-  --accent-contrast: light-dark(#FAF7F0, #071213);
-  --success: light-dark(#156846, #49C58B);
+  --accent-hover: light-dark(var(--accent-hover-hex), #ECC374);
+  --accent-contrast: light-dark(#FAF8F4, #121318);
+  --success: light-dark(#1B6B46, #49C58B);
   --warning: light-dark(#9A580A, #F4B251);
   --error: light-dark(#A8281D, #F07368);
-  --info: light-dark(#1D5278, #7EA5CF);
-  --focus-ring: light-dark(#0E5A55, #F4B251);
+  --info: light-dark(#244F75, #7EA5CF);
+  --focus-ring: light-dark(#8C5A14, #E2B055);
 
-  --glass-bg: light-dark(rgba(243, 239, 230, 0.82), rgba(10, 20, 21, 0.82));
-  --glass-border: light-dark(rgba(11, 27, 28, 0.14), rgba(243, 239, 230, 0.16));
-  --shadow-soft: light-dark(
-    0 14px 36px -14px rgba(11, 27, 28, 0.14),
-    0 18px 44px -12px rgba(0, 0, 0, 0.62)
-  );
+  /* UX Law 10 (Solid Drawing in 3D): Single top-left light source, 4 elevation tiers */
+  --elev-1: light-dark(0 2px 6px -1px rgba(18, 19, 24, 0.08), 0 2px 8px -1px rgba(0, 0, 0, 0.45));
+  --elev-2: light-dark(0 10px 26px -8px rgba(18, 19, 24, 0.12), 0 12px 30px -8px rgba(0, 0, 0, 0.58));
+  --elev-3: light-dark(0 20px 44px -12px rgba(18, 19, 24, 0.18), 0 24px 52px -12px rgba(0, 0, 0, 0.72));
+  --elev-4: light-dark(0 30px 64px -16px rgba(18, 19, 24, 0.24), 0 34px 72px -14px rgba(0, 0, 0, 0.84));
+  --shadow-soft: var(--elev-2);
+
+  --glass-bg: light-dark(rgba(245, 242, 236, 0.84), rgba(18, 19, 24, 0.84));
+  --glass-border: light-dark(rgba(18, 19, 24, 0.12), rgba(226, 176, 85, 0.18));
 }
 
-@supports (color: oklch(0.5 0.1 180)) {
+@supports (color: oklch(0.5 0.1 70)) {
   :root {
-    --bg: light-dark(oklch(0.952 0.012 85), oklch(0.165 0.016 198));
-    --surface: light-dark(oklch(0.916 0.016 83), oklch(0.215 0.020 198));
-    --surface-raised: light-dark(oklch(0.978 0.008 86), oklch(0.252 0.022 198));
-    --text-primary: light-dark(oklch(0.19 0.022 196), oklch(0.952 0.010 85));
-    --text-secondary: light-dark(oklch(0.36 0.024 196), oklch(0.79 0.018 192));
-    --text-muted: light-dark(oklch(0.47 0.020 196), oklch(0.65 0.020 192));
+    --bg: light-dark(oklch(0.956 0.008 82), oklch(0.185 0.009 270));
+    --surface: light-dark(oklch(0.922 0.011 80), oklch(0.225 0.011 270));
+    --surface-raised: light-dark(oklch(0.982 0.005 84), oklch(0.268 0.013 270));
+    --text-primary: light-dark(oklch(0.19 0.012 270), oklch(0.955 0.008 82));
+    --text-secondary: light-dark(oklch(0.39 0.012 270), oklch(0.79 0.010 270));
+    --text-muted: light-dark(oklch(0.50 0.012 270), oklch(0.65 0.012 270));
   }
 }
 
@@ -107,11 +112,8 @@ body {
   line-height: 1.6;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
+.tabular-nums { font-variant-numeric: tabular-nums; }
 
-/* Skip to content link (WCAG 2.2 AA) */
 .skip-link {
   position: fixed;
   top: -100px;
@@ -119,8 +121,8 @@ body {
   z-index: 9999;
   background: var(--accent);
   color: var(--accent-contrast);
-  padding: 12px 20px;
-  border-radius: var(--radius-pill);
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
   font-weight: 700;
   font-size: 0.875rem;
   text-decoration: none;
@@ -137,119 +139,117 @@ body {
   outline-offset: 3px;
 }
 
-/* Helvetica Contrast Voice (Black 800-900 headlines + Light 300 editorial leads) */
+/* Helvetica Heavy Voice (G1): Bold/Black tight headlines */
 .type-display {
-  font-size: clamp(2.65rem, 6.2vw, 5.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.04em;
-  font-weight: 900;
+  font-size: clamp(2.55rem, 5.4vw, 5.15rem);
+  line-height: 1.01;
+  letter-spacing: -0.036em;
+  font-weight: 800;
 }
 .type-h1 {
-  font-size: clamp(2.15rem, 4.4vw, 3.85rem);
-  line-height: 1.04;
-  letter-spacing: -0.032em;
+  font-size: clamp(2.1rem, 4.1vw, 3.65rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   font-weight: 800;
 }
 .type-h2 {
-  font-size: clamp(1.75rem, 3.1vw, 2.75rem);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.7rem, 2.9vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.024em;
   font-weight: 700;
 }
 .type-h3 {
-  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
-  line-height: 1.2;
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  line-height: 1.22;
   letter-spacing: -0.015em;
   font-weight: 700;
 }
 .type-lead {
-  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
-  line-height: 1.55;
-  font-weight: 300;
-  letter-spacing: -0.005em;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.58;
+  font-weight: 400;
 }
 .type-label {
   font-size: 0.75rem;
   line-height: 1.2;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* Subtle 3% Organic Paper/Limestone Film Grain */
-.grain-overlay {
-  position: relative;
-}
+/* Soft 3% Film Grain Material Texture (M2) */
+.grain-overlay { position: relative; }
 .grain-overlay::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode: overlay;
 }
 
-/* Signature V4 Element: Swiss Editorial Frame with Corner Registration Marks (+) */
-.arch-frame {
-  position: relative;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-frame);
+/* Signature V5 Element (J5): Branded 2x2 Architectural Divider */
+.brand-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
-.arch-frame::before,
-.arch-frame::after {
-  content: "+";
-  position: absolute;
-  font-size: 13px;
-  line-height: 1;
-  font-weight: 400;
-  color: var(--accent);
-  pointer-events: none;
-  z-index: 2;
-}
-.arch-frame::before {
-  top: -8px;
-  left: -5px;
-}
-.arch-frame::after {
-  bottom: -7px;
-  right: -5px;
+.brand-divider::before,
+.brand-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-strong);
 }
 
-/* Refined Liquid Glass (Floating Pill Nav & Overlays) */
+/* Refined Liquid Glass (Phase 6.2) */
 .liquid-glass {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), var(--shadow-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), var(--elev-2);
 }
 @supports (backdrop-filter: blur(12px)) {
   .liquid-glass {
-    backdrop-filter: blur(14px) saturate(145%);
-    -webkit-backdrop-filter: blur(14px) saturate(145%);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
   }
 }
 
+/* Scroll Progress Indicator Bar (Phase 6.1) */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  background: var(--accent);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
 /* ==========================================================================
-   10 ANIMATION PRINCIPLES — BALANCED & CONFIDENT MOTION SYSTEM
+   V5 BUTTONS & CARDS (K2 Outline fill-sweep + L2 Raised + N4 CSS 3D Tilt)
    ========================================================================== */
 
-/* Principle 1 (Squash & Stretch) + Principle 2 (Anticipation) + Principle 8 (Secondary Action) + Principle 9 (Snappy Timing) */
 .btn-motion {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   transition:
     transform var(--dur-fast) var(--ease-spring),
-    background-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out);
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
 }
 .btn-motion:hover {
   transform: translateY(-2px);
+  box-shadow: var(--elev-2);
 }
 .btn-motion:active {
-  /* Principle 1: Squash on press (volume preserved: X grows 4%, Y compresses 5%) */
-  transform: scaleX(1.04) scaleY(0.95);
+  /* Principle 1 (Calm & Refined): 2.5% squash on press */
+  transform: scaleX(1.025) scaleY(0.97);
   transition-duration: var(--dur-instant);
 }
-/* Principle 2 (Anticipation): CTA arrow winds back -3px then shoots forward +5px */
 .btn-motion .btn-arrow {
   display: inline-flex;
   transition: transform var(--dur-base) var(--ease-spring);
@@ -258,7 +258,33 @@ body {
   animation: arrow-anticipate-shoot 280ms var(--ease-spring) forwards;
 }
 
-/* Principle 8 (Secondary Action): Editorial link underline draws left-to-right */
+/* DNA K2: Outline button with smooth color fill-on-hover */
+.btn-outline-sweep {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-primary);
+  z-index: 1;
+}
+.btn-outline-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-out);
+  z-index: -1;
+}
+.btn-outline-sweep:hover {
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+.btn-outline-sweep:hover::before {
+  transform: scaleX(1);
+}
+
 .link-editorial {
   position: relative;
   display: inline-flex;
@@ -282,61 +308,158 @@ body {
   transform: scaleX(1);
 }
 
-/* Principle 2 + Principle 5 (Follow-Through) + Principle 8 (Secondary Action) on Editorial Cards */
-.card-motion {
+/* Raised Card + Solid Drawing Elevation + Optional CSS 3D Tilt */
+.card-raised {
   border-radius: var(--radius-card);
+  box-shadow: var(--elev-1);
   transition:
-    transform var(--dur-base) var(--ease-spring),
+    transform var(--dur-base) var(--ease-out),
     box-shadow var(--dur-base) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out);
 }
-.card-motion:hover {
+.card-raised:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--elev-3);
 }
-.card-motion .card-photo {
-  transition: transform 520ms var(--ease-out) 40ms; /* 40ms follow-through trail */
+.card-raised .card-photo {
+  transition: transform 560ms var(--ease-out) 40ms;
 }
-.card-motion:hover .card-photo {
-  transform: scale(1.045);
+.card-raised:hover .card-photo {
+  transform: scale(1.04);
 }
-.card-motion .card-follow-arrow {
-  transition: transform var(--dur-base) var(--ease-spring) 45ms; /* overlapping action */
+.card-raised .card-follow-arrow {
+  transition: transform var(--dur-base) var(--ease-spring) 45ms;
 }
-.card-motion:hover .card-follow-arrow {
-  transform: translateX(5px);
-}
-
-/* Principle 5 (Follow-Through Overshoot) for Modals, Drawers & Toasts */
-.modal-enter {
-  animation: spring-pop-in var(--dur-base) var(--ease-spring) both;
-}
-.drawer-item-stagger {
-  animation: stage-fade-up var(--dur-base) var(--ease-out) both;
+.card-raised:hover .card-follow-arrow {
+  transform: translateX(4px);
 }
 
-/* Principle 7 (Arcs): Curved entrance for floating controls (split X/Y easing) */
-.arc-float-enter {
-  animation:
-    arc-x-in 520ms var(--ease-out) both,
-    arc-y-in 520ms var(--ease-spring) both;
+/* ==========================================================================
+   PURE SVG + CSS LOGO ANIMATION PRESETS (ZERO WEBGL)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Preset 1: Assemble (4 blocks glide in with slight anticipation & follow-through) */
+  @keyframes block-assemble-tl { from { opacity: 0; transform: translate(-10px, -10px) scale(0.86); } to { opacity: 1; transform: translate(0, 0) scale(1); } }
+  @keyframes block-assemble-tr { from { opacity: 0; transform: translate(10px, -10px) scale(0.86); } to { opacity: 1; transform: translate(0, 0) scale(1); } }
+  @keyframes block-assemble-bl { from { opacity: 0; transform: translate(-10px, 10px) scale(0.86); } to { opacity: 1; transform: translate(0, 0) scale(1); } }
+  @keyframes block-assemble-br { from { opacity: 0; transform: translate(10px, 10px) scale(0.86); } to { opacity: 1; transform: translate(0, 0) scale(1); } }
+
+  .logo-anim-assemble .logo-block-1 { animation: block-assemble-tl 720ms var(--ease-spring) 40ms both; }
+  .logo-anim-assemble .logo-block-2 { animation: block-assemble-tr 720ms var(--ease-spring) 120ms both; }
+  .logo-anim-assemble .logo-block-3 { animation: block-assemble-bl 720ms var(--ease-spring) 200ms both; }
+  .logo-anim-assemble .logo-block-4 { animation: block-assemble-br 720ms var(--ease-spring) 280ms both; }
+
+  /* Preset 2: Line Draw (SVG stroke-dashoffset draws then fills) */
+  @keyframes logo-line-draw {
+    0% { stroke-dasharray: 160; stroke-dashoffset: 160; fill-opacity: 0; }
+    65% { stroke-dasharray: 160; stroke-dashoffset: 0; fill-opacity: 0; }
+    100% { stroke-dasharray: 160; stroke-dashoffset: 0; fill-opacity: 1; }
+  }
+  .logo-anim-line-draw .logo-block-1 { animation: logo-line-draw 1050ms var(--ease-out) 0ms both; }
+  .logo-anim-line-draw .logo-block-2 { animation: logo-line-draw 1050ms var(--ease-out) 110ms both; }
+  .logo-anim-line-draw .logo-block-3 { animation: logo-line-draw 1050ms var(--ease-out) 220ms both; }
+  .logo-anim-line-draw .logo-block-4 { animation: logo-line-draw 1050ms var(--ease-out) 330ms both; }
+
+  /* Preset 3: Mask Reveal */
+  @keyframes logo-mask-wipe {
+    from { clip-path: inset(100% 0 0 0); opacity: 0.2; }
+    to { clip-path: inset(0 0 0 0); opacity: 1; }
+  }
+  .logo-anim-mask-reveal { animation: logo-mask-wipe 950ms var(--ease-out) both; }
+
+  /* Preset 4: Letter / Block Stagger */
+  @keyframes block-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .logo-anim-letter-stagger .logo-block-1 { animation: block-rise 620ms var(--ease-spring) 40ms both; }
+  .logo-anim-letter-stagger .logo-block-2 { animation: block-rise 620ms var(--ease-spring) 130ms both; }
+  .logo-anim-letter-stagger .logo-block-3 { animation: block-rise 620ms var(--ease-spring) 220ms both; }
+  .logo-anim-letter-stagger .logo-block-4 { animation: block-rise 620ms var(--ease-spring) 310ms both; }
+
+  /* Preset 5: Light Sheen Sweep */
+  @keyframes sheen-pass {
+    from { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+    30% { opacity: 0.45; }
+    to { transform: translateX(140%) skewX(-20deg); opacity: 0; }
+  }
+  .logo-sheen-sweep {
+    overflow: hidden;
+    background: linear-gradient(90deg, transparent, rgba(255, 245, 220, 0.55), transparent);
+    animation: sheen-pass 1100ms var(--ease-in-out) 250ms 1 both;
+  }
+
+  /* 10 Animation Principles Keyframes */
+  @keyframes arrow-anticipate-shoot {
+    0% { transform: translateX(0); }
+    30% { transform: translateX(-2px); }
+    100% { transform: translateX(4px); }
+  }
+  @keyframes spring-pop-in {
+    0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes arc-x-in { from { transform: translateX(28px); } to { transform: translateX(0); } }
+  @keyframes arc-y-in { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes error-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    55% { transform: translateX(5px); }
+    80% { transform: translateX(-3px); }
+  }
+  @keyframes success-bounce {
+    0% { opacity: 0; transform: scale(0.92); }
+    70% { opacity: 1; transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes wa-attention-wiggle {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    30% { transform: rotate(-4deg) scale(1.04); }
+    65% { transform: rotate(3deg) scale(1.02); }
+  }
+  @keyframes ken-burns-slow {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.055); }
+  }
+  @keyframes stage-fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-enter { animation: spring-pop-in var(--dur-base) var(--ease-spring) both; }
+  .drawer-item-stagger { animation: stage-fade-up var(--dur-base) var(--ease-out) both; }
+  .arc-float-enter { animation: arc-x-in 520ms var(--ease-out) both, arc-y-in 520ms var(--ease-spring) both; }
+  .feedback-shake { animation: error-shake 320ms var(--ease-in-out); }
+  .feedback-success-pop { animation: success-bounce 380ms var(--ease-spring) both; }
+  .wa-wiggle-once { animation: wa-attention-wiggle 560ms var(--ease-spring); }
+  .hero-ken-burns { animation: ken-burns-slow 28s var(--ease-in-out) infinite alternate; }
+  .reveal-stagger-1 { animation: stage-fade-up 580ms var(--ease-out) 60ms both; }
+  .reveal-stagger-2 { animation: stage-fade-up 580ms var(--ease-out) 140ms both; }
+  .reveal-stagger-3 { animation: stage-fade-up 580ms var(--ease-out) 220ms both; }
+  .reveal-stagger-4 { animation: stage-fade-up 580ms var(--ease-out) 300ms both; }
+
+  .tameer-accordion summary::before { transition: rotate var(--dur-fast) var(--ease-spring); }
+  .tameer-accordion details::details-content {
+    transition: block-size var(--dur-base) var(--ease-in-out),
+      content-visibility var(--dur-base) allow-discrete,
+      display var(--dur-base) allow-discrete;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes scroll-card-enter {
+      from { opacity: 0.18; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .scroll-reveal {
+      animation: scroll-card-enter auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
 }
 
-/* Principle 10 (Exaggerated Feedback): Form error shake, success pop, WhatsApp single attention wiggle */
-.feedback-shake {
-  animation: error-shake 340ms var(--ease-in-out);
-}
-.feedback-success-pop {
-  animation: success-bounce 420ms var(--ease-spring) both;
-}
-.wa-wiggle-once {
-  animation: wa-attention-wiggle 620ms var(--ease-spring);
-}
-
-/* Native Accessible Accordion (<details> + ::details-content) per modern-web-guidance */
-.tameer-accordion details {
-  border-bottom: 1px solid var(--border);
-}
+/* Native Accessible Accordion (<details> + ::details-content) */
+.tameer-accordion details { border-bottom: 1px solid var(--border); }
 .tameer-accordion summary {
   list-style: none;
   display: flex;
@@ -349,9 +472,7 @@ body {
   min-height: 44px;
   color: var(--text-primary);
 }
-.tameer-accordion summary::-webkit-details-marker {
-  display: none;
-}
+.tameer-accordion summary::-webkit-details-marker { display: none; }
 .tameer-accordion summary::before {
   content: "";
   inline-size: 1.125rem;
@@ -362,113 +483,13 @@ body {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
   rotate: -90deg;
 }
-.tameer-accordion details[open] > summary::before {
-  rotate: 0deg;
-}
+.tameer-accordion details[open] > summary::before { rotate: 0deg; }
 .tameer-accordion details::details-content {
   interpolate-size: allow-keywords;
   overflow: clip;
   contain: layout;
 }
-.tameer-accordion details:not([open])::details-content {
-  block-size: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .tameer-accordion summary::before {
-    transition: rotate var(--dur-fast) var(--ease-spring);
-  }
-  .tameer-accordion details::details-content {
-    transition: block-size var(--dur-base) var(--ease-in-out),
-      content-visibility var(--dur-base) allow-discrete,
-      display var(--dur-base) allow-discrete;
-  }
-
-  @keyframes arrow-anticipate-shoot {
-    0% { transform: translateX(0); }
-    30% { transform: translateX(-3px); }
-    100% { transform: translateX(5px); }
-  }
-
-  @keyframes spring-pop-in {
-    0% { opacity: 0; transform: scale(0.94) translateY(10px); }
-    100% { opacity: 1; transform: scale(1) translateY(0); }
-  }
-
-  @keyframes arc-x-in {
-    from { transform: translateX(36px); }
-    to { transform: translateX(0); }
-  }
-  @keyframes arc-y-in {
-    from { opacity: 0; translate: 0 22px; }
-    to { opacity: 1; translate: 0 0; }
-  }
-
-  @keyframes error-shake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-6px); }
-    45% { transform: translateX(6px); }
-    70% { transform: translateX(-4px); }
-    88% { transform: translateX(3px); }
-  }
-
-  @keyframes success-bounce {
-    0% { opacity: 0; transform: scale(0.86); }
-    65% { opacity: 1; transform: scale(1.03); }
-    100% { opacity: 1; transform: scale(1); }
-  }
-
-  @keyframes wa-attention-wiggle {
-    0%, 100% { transform: rotate(0deg) scale(1); }
-    25% { transform: rotate(-6deg) scale(1.06); }
-    55% { transform: rotate(5deg) scale(1.04); }
-    80% { transform: rotate(-2deg) scale(1.01); }
-  }
-
-  @keyframes scroll-cue-anticipate {
-    0%, 100% { transform: translateY(0); }
-    22% { transform: translateY(-4px); }
-    58% { transform: translateY(6px); }
-  }
-  .scroll-cue-motion {
-    animation: scroll-cue-anticipate 2.4s var(--ease-in-out) infinite;
-  }
-
-  @keyframes ken-burns-slow {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.065); }
-  }
-  .hero-ken-burns {
-    animation: ken-burns-slow 26s var(--ease-in-out) infinite alternate;
-  }
-
-  @keyframes stage-fade-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .reveal-stagger-1 { animation: stage-fade-up 580ms var(--ease-out) 60ms both; }
-  .reveal-stagger-2 { animation: stage-fade-up 580ms var(--ease-out) 140ms both; }
-  .reveal-stagger-3 { animation: stage-fade-up 580ms var(--ease-out) 220ms both; }
-  .reveal-stagger-4 { animation: stage-fade-up 580ms var(--ease-out) 300ms both; }
-
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes scroll-card-enter {
-      from {
-        opacity: 0.15;
-        transform: translateY(24px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .scroll-reveal {
-      animation: scroll-card-enter auto linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 32%;
-    }
-  }
-}
+.tameer-accordion details:not([open])::details-content { block-size: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -479,7 +500,4 @@ body {
   }
 }
 
-.touch-target {
-  min-width: 44px;
-  min-height: 44px;
-}
+.touch-target { min-width: 44px; min-height: 44px; }

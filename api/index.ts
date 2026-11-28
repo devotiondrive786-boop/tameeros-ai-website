@@ -9,7 +9,7 @@ const defaultSiteContent: any = {
     "companyName": "TameerOS™ AI Pro",
     "shortName": "TameerOS",
     "tagline": "Plan Better, Build Smarter, Profit More",
-    "accentHex": "#0E5A55",
+    "accentHex": "#8C5A14",
     "defaultTheme": "system",
     "logoColors": {
       "c1": "#f4b251",
@@ -20,11 +20,15 @@ const defaultSiteContent: any = {
       "c6": "#435973"
     }
   },
-  "logo3d": {
+  "logoAnimation": {
     "enabled": true,
-    "material": "metal",
-    "rotationSpeed": 0.45,
-    "tiltStrength": 0.45
+    "preset": "assemble",
+    "intensity": "calm",
+    "effects": {
+      "cardTilt": true,
+      "scrollProgress": true,
+      "photoZoom": true
+    }
   },
   "contact": {
     "whatsappNumber": "923228654411",
